@@ -135,13 +135,13 @@ MEMOMATE = {
     # ถ้ายังเป็น None การ์ดจะแสดงป้าย "รอเพิ่มลิงก์" และกดไม่ได้
     "resources": [
         {"icon": "file-text", "title": "เอกสารเค้าโครง", "text": "เค้าโครงฉบับเต็ม (Form1 V8)",
-         "url": None,   # ← ใส่ลิงก์ตรงนี้ เช่น "https://drive.google.com/..."
+         "url": "https://drive.google.com/file/d/1C3Ut7qs8phb5tJqAWZx1oV3QN35_eGN3/view?usp=sharing",   # ← ใส่ลิงก์ตรงนี้ เช่น "https://drive.google.com/..."
          "action": "เปิดเอกสาร"},
         {"icon": "message-square", "title": "MemoMate บน LINE", "text": "เพิ่มเพื่อนและทดลองถามคำถาม",
          "url": None,   # ← ใส่ลิงก์ตรงนี้ เช่น "https://lin.ee/..."
          "action": "เพิ่มเพื่อนใน LINE"},
         {"icon": "code-xml", "title": "Source code", "text": "n8n workflows, RAG และโมเดลทำนายรอบเดือน",
-         "url": None,   # ← ใส่ลิงก์ตรงนี้ เช่น "https://github.com/..."
+         "url": "https://github.com/BabimBeam/Chatbot_Contraception",   # ← ใส่ลิงก์ตรงนี้ เช่น "https://github.com/..."
          "action": "ดูบน GitHub"},
     ],
     "poster": {"url": None, "image": None, "event": None},        # TODO
