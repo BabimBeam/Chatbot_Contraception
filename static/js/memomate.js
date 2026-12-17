@@ -49,10 +49,10 @@
   var CHAT = [
     { from: "user", text: "ลืมกินยาคุม 1 วัน ต้องทำอย่างไร", time: "20:14" },
     { from: "bot", text: "สำหรับยาคุมชนิดฮอร์โมนรวม ให้กินเม็ดที่ลืมทันทีที่นึกได้ แล้วกินเม็ดถัดไปตามเวลาเดิม แม้จะต้องกิน 2 เม็ดในวันเดียวกันก็ได้ค่ะ",
-      cite: "อ้างอิง: WHO Family Planning Handbook 2022", time: "20:14" },
+      cite: ["อ้างอิง", "WHO Family Planning Handbook 2022"], time: "20:14" },
     { from: "user", text: "ประจำเดือนมาวันนี้ค่ะ", time: "20:16" },
     { from: "bot", text: "บันทึกวันเริ่มรอบใหม่แล้วค่ะ รอบถัดไปคาดว่าจะมาประมาณ " + nextPeriodLabel() + " (± 3 วัน)",
-      cite: "ความเชื่อมั่น: ปานกลาง", time: "20:16" }
+      cite: ["ความเชื่อมั่น", "ปานกลาง"], time: "20:16" }
   ];
 
   function initChat() {
@@ -66,7 +66,12 @@
       var row = el("div", "msg msg--" + m.from);
       if (m.from === "bot") row.appendChild(avatar());
       var p = el("p", null, m.text);
-      if (m.cite) { p.appendChild(document.createElement("br")); p.appendChild(el("span", "cite", m.cite)); }
+      if (m.cite) {                      // ป้ายใต้ข้อความ: หัวข้อเล็ก + เนื้อหา
+        var c = el("span", "cite");
+        c.appendChild(el("b", null, m.cite[0]));
+        c.appendChild(el("span", null, m.cite[1]));
+        p.appendChild(c);
+      }
       row.appendChild(p);
       row.appendChild(el("time", null, m.time));
       return row;
@@ -126,6 +131,28 @@
         else if (k === "End") n = tabs[tabs.length - 1];
         if (n) { e.preventDefault(); select(n, true); }
       });
+    });
+  }
+
+  /* 3b. "How it works" steps: click a step to expand it, one at a time */
+  function initSteps() {
+    var steps = $$("[data-step]");
+    if (!steps.length) return;
+    function set(step, open) {
+      step.classList.toggle("is-open", open);
+      var btn = $("[data-step-toggle]", step), panel = $("[data-step-panel]", step);
+      btn.setAttribute("aria-expanded", String(open));
+      if (open) panel.removeAttribute("inert"); else panel.setAttribute("inert", "");
+    }
+    steps.forEach(function (s) {
+      set(s, false);
+      function toggle() {
+        var willOpen = !s.classList.contains("is-open");
+        steps.forEach(function (o) { set(o, false); });
+        if (willOpen) set(s, true);
+      }
+      $("[data-step-toggle]", s).addEventListener("click", toggle);
+      $(".how__num", s).addEventListener("click", toggle);
     });
   }
 
@@ -201,11 +228,59 @@
     els.forEach(function (e) { io.observe(e); });
   }
 
+  /* 7c. Link cards without a URL yet: click gives a short shake (no page change) */
+  function initPending() {
+    $$("[data-pending]").forEach(function (card) {
+      var timer = null;
+      card.addEventListener("click", function () {
+        card.classList.remove("is-nudge"); void card.offsetWidth; card.classList.add("is-nudge");
+        clearTimeout(timer);
+        timer = setTimeout(function () { card.classList.remove("is-nudge"); }, 600);
+      });
+    });
+  }
+
+  /* 7b. Click animation: ripple on everything that can be clicked */
+  var PRESSABLE = [".nav__menu a", ".nav__toggle", ".how__toggle", ".how__num", ".figs__tab",
+                   ".fig__zoom", ".resource", "button.poster", ".lightbox__close", ".to-top", ".brand"].join(",");
+  function initPress() {
+    if (reduceMotion) return;
+    $$(PRESSABLE).forEach(function (el) { el.classList.add("rip"); });
+    function ripple(el, x, y) {
+      var r = el.getBoundingClientRect();
+      var size = Math.max(r.width, r.height) * 2.2;
+      var s = document.createElement("span");
+      s.className = "ripple";
+      s.style.width = s.style.height = size + "px";
+      s.style.left = (x - r.left - size / 2) + "px";
+      s.style.top = (y - r.top - size / 2) + "px";
+      el.appendChild(s);
+      s.addEventListener("animationend", function () { s.remove(); });
+    }
+    document.addEventListener("pointerdown", function (e) {
+      var el = e.target.closest(".rip");
+      if (el) ripple(el, e.clientX, e.clientY);
+    });
+    document.addEventListener("click", function (e) {       // keyboard (Enter/Space): ripple from the centre
+      if (e.detail !== 0) return;
+      var el = e.target.closest(".rip");
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      ripple(el, r.left + r.width / 2, r.top + r.height / 2);
+    });
+  }
+
   /* 6. Back to top ------------------------------------------------ */
   function initToTop() {
     var btn = $("[data-to-top]");
     if (!btn) return;
-    function onScroll() { btn.hidden = window.scrollY < 700; }
+    btn.hidden = false;                       // shown/hidden with an animation (class is-shown)
+    function onScroll() {
+      var show = window.scrollY > 700;
+      btn.classList.toggle("is-shown", show);
+      btn.tabIndex = show ? 0 : -1;
+      btn.setAttribute("aria-hidden", String(!show));
+    }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     btn.addEventListener("click", function () {
@@ -219,8 +294,11 @@
     initChat();
     initTabs($$(".lang [role=tab]"));
     initTabs($$("[data-fig-tab]"));
+    initSteps();
     initLightbox();
     initReveal();
     initToTop();
+    initPress();
+    initPending();
   });
 })();

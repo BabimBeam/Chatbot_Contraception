@@ -164,7 +164,7 @@ a.resource:hover .resource__action .ic { transform: translate(2px, -2px); }
 .member__link .ic { width: 15px; height: 15px; }
 
 /* ---------- 06. Workflow + diagrams ---------- */
-.figs__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.figs__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
 .figs__tab { display: inline-flex; align-items: center; gap: .55rem; padding: .5rem 1rem .5rem .55rem; border-radius: var(--r-pill); font-weight: 500; font-size: .95rem; color: var(--muted-strong); background: #fff; box-shadow: inset 0 0 0 1px var(--line); transition: background-color .2s, color .2s, box-shadow .2s; }
 .figs__tab span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: .8rem; font-weight: 600; background: var(--lilac-50); color: var(--primary-700); }
 .figs__tab:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--secondary); }
@@ -510,3 +510,164 @@ body.is-locked { overflow: hidden; }
 .team-section { padding-bottom: clamp(88px, 11vw, 128px); }
 .team-section .team { justify-content: center; }
 .team-section .section-head { margin-inline: auto; }
+
+/* ---------- 15. How it works (replaces the abstract) ---------- */
+.how__intro { max-width: 68ch; font-size: 1.12rem; line-height: 1.85; color: var(--ink); margin-bottom: 1.8rem; }
+.how--th .how__intro, .how--th .how__step p { font-family: "Prompt", var(--font-body); font-weight: 300; }
+.how--th .how__intro { font-weight: 400; }
+.how__steps { position: relative; display: grid; gap: 0; }
+.how__step { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; padding-bottom: 26px; }
+.how__step:not(:last-child)::before { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: linear-gradient(var(--lilac-100), var(--pink-100)); }
+.how__num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-family: var(--font-display); font-weight: 600; color: #fff; background: var(--primary); box-shadow: 0 0 0 6px var(--lilac-50); }
+.how__step h3 { display: flex; align-items: center; gap: .5rem; font-size: 1.12rem; margin: .45rem 0 .35rem; }
+.how__step h3 .ic { width: 19px; height: 19px; color: var(--primary); }
+.how__step p { max-width: 68ch; font-size: 1rem; line-height: 1.8; color: var(--muted-strong); }
+@media (max-width: 680px) {
+  .how__step { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
+  .how__num { width: 36px; height: 36px; box-shadow: 0 0 0 4px var(--lilac-50); }
+  .how__step:not(:last-child)::before { left: 17px; top: 36px; }
+  .how__step h3 { font-size: 1.04rem; margin-top: .25rem; }
+}
+
+/* ---------- 16. Title order: English heading, Thai subtitle ---------- */
+.page-title[lang="en"] { max-width: 50ch; font-size: clamp(1.4rem, 2.64vw, 2.16rem); line-height: 1.2; letter-spacing: -0.02em; }
+.page-subtitle--th { max-width: 52ch; font-family: "Prompt", var(--font-body); font-size: clamp(1.05rem, 1.5vw, 1.22rem); line-height: 1.7; color: var(--muted-strong); }
+
+/* ---------- 17. How it works + sample chat side by side ---------- */
+.how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.how-col .lang { margin-bottom: 2rem; }
+.how-demo { position: sticky; top: calc(var(--nav-h) + 24px); }
+.demo__stage { position: relative; display: grid; place-items: center; padding: 32px 20px; border-radius: var(--r-xl); background: linear-gradient(150deg, #EEE6FA 0%, #F7F1FC 50%, #FCE9F2 100%); box-shadow: var(--shadow-md); overflow: hidden; }
+.demo__stage::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(128,100,184,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(128,100,184,.07) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; }
+.demo__stage .phone { width: min(310px, 100%); }
+.demo figcaption { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-top: 12px; padding-inline: 6px; font-size: .88rem; line-height: 1.6; color: var(--muted-strong); }
+@media (max-width: 960px) {
+  .how-grid { grid-template-columns: 1fr; }
+  .how-demo { position: static; max-width: 420px; width: 100%; margin-inline: auto; }
+}
+@media (max-width: 680px) {
+  .demo figcaption { flex-direction: column; gap: 4px; }
+}
+.how-col .split__note { margin-bottom: 1.8rem; }
+
+/* ---------- 18. Resources as centered square cards ---------- */
+.resources-section .resources { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(16px, 3vw, 28px); }
+.resources-section .resources > li { display: flex; }
+.resources-section .resource {
+  width: 250px; aspect-ratio: 1 / 1; height: auto; padding: 26px 22px; border-radius: var(--r-lg);
+  flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0;
+  background: #fff; box-shadow: var(--shadow-md); border: 1.5px solid transparent;
+}
+.resources-section a.resource:hover { transform: translateY(-4px); border-color: var(--secondary); box-shadow: var(--shadow-lg); }
+.resources-section .resource__icon { width: 58px; height: 58px; border-radius: 18px; margin-bottom: 1rem; }
+.resources-section .resource h3 { font-size: 1.05rem; line-height: 1.35; margin-bottom: .35rem; }
+.resources-section .resource p { display: block; font-size: .86rem; line-height: 1.55; margin-bottom: .9rem; }
+.resources-section .resource__soon, .resources-section .resource__action { margin-top: 0; align-self: center; }
+.resources-section .resource__action { padding: .3rem .85rem; border-radius: var(--r-pill); font-size: .88rem; color: #fff; background: var(--primary); }
+.resources-section .resource__action .ic { color: #fff; }
+@media (max-width: 680px) {
+  .resources-section .resource { width: min(300px, 86vw); aspect-ratio: auto; min-height: 220px; }
+}
+
+/* ---------- 19. Team photos ---------- */
+.member__photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 1.1rem; background: var(--lilac-50); box-shadow: 0 0 0 6px var(--lilac-50); }
+.member--advisor .member__photo { box-shadow: 0 0 0 6px #E4DDF2; }
+.member__photo.is-placeholder { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--secondary); }
+
+/* ---------- 20. How-it-works steps: click to expand one at a time ---------- */
+.how__step h3 { margin: 0; font-size: 1.12rem; }
+.how__toggle { width: 100%; display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .35rem .6rem .35rem 0; text-align: left; font-family: var(--font-display); font-weight: 600; color: var(--ink); border-radius: var(--r-sm); transition: color .2s; }
+.how__toggle:hover { color: var(--primary-700); }
+.how__toggle > .ic:first-child { width: 19px; height: 19px; color: var(--primary); }
+.how__toggle span { flex: 1; }
+.how__chev { width: 18px; height: 18px; color: var(--muted); transition: transform .35s var(--ease); }
+.how__step.is-open .how__chev { transform: rotate(90deg); color: var(--primary); }
+.how__panel { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .45s var(--ease), opacity .35s; }
+.how__panel > div { overflow: hidden; }
+.how__panel p { padding-top: .2rem; }
+.js .how__step:not(.is-open) .how__panel { grid-template-rows: 0fr; opacity: 0; }
+.how__num { cursor: pointer; transition: background-color .25s, transform .25s var(--ease); }
+.js .how__step:not(.is-open) .how__num { background: #fff; color: var(--primary-700); box-shadow: 0 0 0 2px var(--lilac-100), 0 0 0 6px var(--lilac-50); }
+.how__step { padding-bottom: 14px; }
+.how__step.is-open { padding-bottom: 24px; }
+.how__step:not(:last-child)::before { top: 48px; bottom: 4px; }
+@media (max-width: 680px) { .how__step:not(:last-child)::before { top: 40px; } }
+
+/* ---------- 21. Chat source / confidence label ---------- */
+.msg .cite {
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 1px; margin-top: .55rem;
+  padding: .4rem .6rem .45rem; border-radius: 10px; border-left: 3px solid var(--primary);
+  background: var(--lilac-50); font-size: .68rem; line-height: 1.4; font-weight: 500; color: var(--ink);
+}
+.msg .cite b { font-size: .6rem; font-weight: 600; color: var(--primary-700); }
+
+/* ---------- 22. Click & hover animations for everything clickable ---------- */
+.rip { position: relative; overflow: hidden; isolation: isolate; }
+.ripple { position: absolute; z-index: 0; border-radius: 50%; pointer-events: none; background: currentColor; opacity: .18; transform: scale(0); animation: ripple .6s var(--ease) forwards; }
+.figs__tab.is-active .ripple, .to-top .ripple, .how__step.is-open .how__num .ripple { background: #fff; opacity: .35; }
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+
+/* press: shrink a little while held */
+.nav__menu a, .nav__toggle, .figs__tab, .how__num, .lightbox__close, .brand { transition: transform .18s var(--ease), color .2s, background-color .2s, box-shadow .2s; }
+.nav__menu a:active, .nav__toggle:active, .figs__tab:active, .how__num:active, .lightbox__close:active { transform: scale(.94); }
+.how__toggle:active { transform: scale(.985); }
+.how__toggle { transition: color .2s, transform .18s var(--ease); }
+a.resource:active { transform: translateY(-1px) scale(.98); }
+.fig__zoom:active { transform: scale(.995); }
+.brand:hover img { transform: rotate(-8deg) scale(1.06); }
+.brand img { transition: transform .35s var(--ease); }
+
+/* hover hints */
+.figs__tab:hover { transform: translateY(-2px); }
+.figs__tab.is-active { animation: tab-pop .35s var(--ease); }
+@keyframes tab-pop { 0% { transform: scale(.92); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+.how__step:not(.is-open) .how__toggle:hover .how__chev { transform: translateX(4px); color: var(--primary); }
+.how__step:not(.is-open) .how__num:hover { transform: scale(1.08); background: var(--lilac-50); }
+.fig__zoom .fig__scroll { transition: transform .5s var(--ease); }
+.fig__zoom:hover .fig__scroll { transform: scale(1.012); }
+.fig__zoom:hover .fig__zoom-hint { transform: translateY(0); }
+.fig__zoom-hint { transform: translateY(-4px); transition: opacity .25s, transform .3s var(--ease); }
+a.resource .resource__icon { transition: transform .35s var(--ease); }
+a.resource:hover .resource__icon { transform: translateY(-3px) rotate(-6deg); }
+
+/* opening a step: number pops, text slides in */
+.how__step.is-open .how__num { animation: num-pop .45s var(--ease); }
+.how__step.is-open .how__panel p { animation: step-in .45s var(--ease) both; }
+@keyframes num-pop { 0% { transform: scale(.8); } 55% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes step-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* back-to-top: fades and scales in instead of popping */
+.to-top { opacity: 0; transform: translateY(14px) scale(.8); pointer-events: none; transition: opacity .3s, transform .35s var(--ease), background-color .2s; }
+.to-top.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.to-top.is-shown:hover { transform: translateY(-3px); }
+.to-top.is-shown:active { transform: scale(.92); }
+.to-top .ic { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .figs__tab:hover, .fig__zoom:hover .fig__scroll, a.resource:hover .resource__icon, .brand:hover img { transform: none; }
+}
+
+/* ---------- 23. Link cards: clickable with animation ---------- */
+.resource__title { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; line-height: 1.35; color: var(--ink); margin-bottom: .35rem; }
+.resource__text { display: block; font-size: .86rem; line-height: 1.55; color: var(--muted-strong); margin-bottom: .9rem; }
+.resources-section .resource { cursor: pointer; font: inherit; transition: transform .3s var(--ease), box-shadow .3s, border-color .3s; }
+.resources-section .resource:hover { transform: translateY(-6px); border-color: var(--secondary); box-shadow: var(--shadow-lg); }
+.resources-section .resource:hover .resource__icon { transform: translateY(-3px) rotate(-6deg); }
+.resources-section .resource:active { transform: translateY(-2px) scale(.97); }
+.resources-section .resource__icon { transition: transform .35s var(--ease); }
+.resource.is-nudge { animation: nudge .5s var(--ease); }
+@keyframes nudge { 0%, 100% { translate: 0 0; } 20% { translate: -6px 0; } 40% { translate: 6px 0; } 60% { translate: -4px 0; } 80% { translate: 3px 0; } }
+.resources-section .resource__action { transition: transform .3s var(--ease), background-color .2s; }
+.resources-section .resource:hover .resource__action { background: var(--primary-700); transform: translateY(-1px); }
+
+/* ---------- 24. Larger member cards ---------- */
+.team-section .team { gap: 24px; }
+.team-section .member { flex: 0 1 350px; padding: 44px 32px 38px; border-radius: var(--r-xl); box-shadow: var(--shadow-sm); }
+.team-section .member__photo { width: 148px; height: 148px; margin-bottom: 1.4rem; }
+.team-section .member h3 { font-size: 1.3rem; }
+.team-section .member__en { font-size: .95rem; margin-top: .3rem; }
+.team-section .member__role { margin-top: .9rem; padding: .25rem .9rem; font-size: .88rem; }
+@media (max-width: 680px) {
+  .team-section .member { flex-basis: 100%; padding: 36px 24px 32px; }
+  .team-section .member__photo { width: 128px; height: 128px; }
+}

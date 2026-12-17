@@ -21,51 +21,33 @@ MEMOMATE = {
     "affiliation": "Khon Kaen University",
     "year": "2026",
 
-    # ปุ่มลิงก์ใต้ชื่อโครงงาน  (url = None → ป้าย "เร็ว ๆ นี้" กดไม่ได้ ; section = ไปยังส่วนในหน้า)
     "nav": [
-        {"id": "abstract", "label": "บทคัดย่อ"},
+        {"id": "abstract", "label": "การทำงาน"},
         {"id": "features", "label": "ความสามารถ"},
-        {"id": "resources", "label": "เอกสาร"},
         {"id": "workflow", "label": "สถาปัตยกรรม"},
+        {"id": "resources", "label": "เอกสาร"},
         {"id": "poster", "label": "โปสเตอร์"},
         {"id": "team", "label": "ทีมผู้วิจัย"},
     ],
 
     # ------------------------------------------------------------------
-    # Abstract
+    # How it works (แทนบทคัดย่อ)
     # ------------------------------------------------------------------
-    "abstract": {
-        "th": [
-            "MemoMate เป็นแชตบอตบน LINE Official Account ที่ให้ความรู้ด้านการคุมกำเนิด โรคติดต่อทางเพศสัมพันธ์ "
-            "และอนามัยการเจริญพันธุ์สำหรับวัยรุ่น ผู้ใช้เพิ่มเพื่อนแล้วพิมพ์คำถามเป็นภาษาไทยได้ทันทีโดยไม่ต้องติดตั้งแอปเพิ่ม "
-            "นอกจากตอบคำถาม ระบบยังบันทึกรอบประจำเดือน ทำนายรอบถัดไป และแจ้งเตือนการคุมกำเนิดได้",
-            "เมื่อผู้ใช้ส่งข้อความ LINE Messaging API จะส่งข้อความผ่าน Webhook เข้าสู่ระบบหลังบ้านที่จัดการลำดับงานด้วย n8n "
-            "ทุกข้อความถูกตรวจหาสัญญาณอันตรายก่อน จากนั้น Retrieval Agent ซึ่งเป็นตัวกลางเพียงตัวเดียว จะดึงประวัติจากหน่วยความจำ "
-            "(3 ข้อความล่าสุด และข้อมูลผู้ใช้ เช่น วิธีคุมกำเนิดที่ใช้ และประวัติรอบเดือน) มาวิเคราะห์ว่าผู้ใช้ต้องการอะไร แล้วส่งต่อให้เอเจนต์เฉพาะทาง "
-            "คำถามความรู้ส่งให้ Knowledge Agent ซึ่งแปลงคำถามเป็นเวกเตอร์ด้วย BGE-M3 แล้วค้นหาเนื้อหาที่ใกล้เคียงที่สุดจากฐานความรู้ 14 แหล่ง "
-            "ของ WHO, CDC, NHS และกรมควบคุมโรค ที่เก็บใน Supabase (pgvector) การแจ้งวันมีประจำเดือนส่งให้ Menstruation Agent "
-            "บันทึกและทำนายรอบถัดไปด้วยโมเดล Random Forest และการตั้งเวลาเตือนกินยาส่งให้ Pills Reminder Agent",
-            "ผลลัพธ์จากเอเจนต์จะกลับมาที่ Retrieval Agent แล้วโมเดลภาษา Qwen3.6-27B เรียบเรียงเป็นคำตอบภาษาไทยที่เข้าใจง่าย "
-            "พร้อมระบุชื่อเอกสารอ้างอิง ก่อนส่งกลับไปยังผู้ใช้ใน LINE โมเดลภาษาทำงานบนเครื่องของผู้วิจัยผ่าน Ollama "
-            "บทสนทนาด้านสุขภาพทางเพศจึงไม่ถูกส่งไปยังผู้ให้บริการภายนอก หากไม่พบข้อมูลในฐานความรู้ ระบบจะไม่เดาคำตอบ "
-            "แต่แนะนำให้ปรึกษาบุคลากรทางการแพทย์ ส่วนข้อมูลรอบประจำเดือนและการแจ้งเตือนดูย้อนหลังได้ในหน้าปฏิทินจากเมนูบน LINE",
-        ],
-        "en": [
-            "MemoMate is a chatbot on a LINE Official Account that teaches teenagers about contraception, sexually transmitted "
-            "diseases and reproductive health. Users add it as a friend and type questions in Thai straight away, with no extra app "
-            "to install. Besides answering questions, it records menstrual cycles, predicts the next period and sends contraception reminders.",
-            "When a user sends a message, the LINE Messaging API forwards it by webhook to a back end whose workflows run in n8n. "
-            "Every message is first checked for danger signs. A single Retrieval Agent then loads the conversation memory (the last "
-            "3 messages plus stored user data such as the contraceptive method in use and past cycles), works out what the user "
-            "wants and routes the message to a specialist agent. Knowledge questions go to the Knowledge Agent, which embeds the "
-            "question with BGE-M3 and searches 14 WHO, CDC, NHS and Thai Department of Disease Control sources stored in Supabase "
-            "(pgvector). Period dates go to the Menstruation Agent, which records them and predicts the next cycle with a Random "
-            "Forest model. Pill-reminder requests go to the Pills Reminder Agent.",
-            "Results return to the Retrieval Agent, and the Qwen3.6-27B language model writes a plain Thai answer that names its "
-            "sources before it is sent back in LINE. The language model runs on the researchers' own machine through Ollama, so "
-            "sexual-health conversations are not sent to outside providers. When the knowledge base has nothing relevant, the "
-            "chatbot does not guess; it suggests seeing a health professional. Cycle history and reminders can be viewed in a "
-            "calendar page opened from the LINE menu.",
+    "how_it_works": {
+        "intro": "MemoMate เป็นแชตบอตบน LINE Official Account ที่ให้ความรู้ด้านการคุมกำเนิด โรคติดต่อทางเพศสัมพันธ์ และอนามัยการเจริญพันธุ์สำหรับวัยรุ่น พร้อมบันทึกรอบประจำเดือนและแจ้งเตือนการคุมกำเนิด ทุกข้อความที่ผู้ใช้ส่งมาจะผ่าน 6 ขั้นตอนนี้",
+        "steps": [
+            {"icon": "message-square", "title": "ผู้ใช้ส่งข้อความใน LINE",
+             "text": "เพิ่มเพื่อนแล้วพิมพ์ถามเป็นภาษาไทยหรือแจ้งข้อมูลได้ทันที ไม่ต้องติดตั้งแอปเพิ่ม LINE Messaging API ส่งข้อความผ่าน Webhook เข้าสู่ระบบหลังบ้านที่จัดการลำดับงานด้วย n8n"},
+            {"icon": "shield-plus", "title": "คัดกรองความเสี่ยง",
+             "text": "ทุกข้อความถูกตรวจหาสัญญาณอันตราย เช่น เลือดออกมากผิดปกติ ปวดท้องน้อยรุนแรง หรือความคิดทำร้ายตนเอง หากพบ ระบบจะหยุดการสนทนาปกติ แนะนำให้พบแพทย์ทันที พร้อมสายด่วน"},
+            {"icon": "bot", "title": "Retrieval Agent วิเคราะห์ความต้องการ",
+             "text": "ตัวกลางเพียงตัวเดียวดึงประวัติจากหน่วยความจำ (3 ข้อความล่าสุด และข้อมูลผู้ใช้ เช่น วิธีคุมกำเนิดที่ใช้ และประวัติรอบเดือน) แล้วตัดสินใจว่าจะส่งงานให้เอเจนต์ใด"},
+            {"icon": "layers", "title": "เอเจนต์เฉพาะทางทำงาน",
+             "text": "คำถามความรู้: Knowledge Agent แปลงคำถามเป็นเวกเตอร์ด้วย BGE-M3 แล้วค้นเนื้อหาที่ใกล้เคียงที่สุดจากฐานความรู้ 14 แหล่งใน Supabase (pgvector) แจ้งวันมีประจำเดือน: Menstruation Agent บันทึกและทำนายรอบถัดไป ตั้งเวลาเตือนกินยา: Pills Reminder Agent บันทึกตารางและให้ n8n ส่งแจ้งเตือน"},
+            {"icon": "sparkles", "title": "เรียบเรียงคำตอบพร้อมแหล่งอ้างอิง",
+             "text": "Qwen3.6-27B ซึ่งทำงานบนเครื่องของผู้วิจัยผ่าน Ollama เรียบเรียงผลลัพธ์เป็นภาษาไทยที่เข้าใจง่ายพร้อมชื่อเอกสารอ้างอิง บทสนทนาจึงไม่ถูกส่งออกไปภายนอก หากไม่พบข้อมูลในฐานความรู้ ระบบจะไม่เดาคำตอบ แต่แนะนำให้ปรึกษาบุคลากรทางการแพทย์"},
+            {"icon": "calendar-heart", "title": "ตอบกลับและติดตามผล",
+             "text": "คำตอบถูกส่งกลับไปใน LINE และบันทึกบทสนทนาไว้เป็นบริบทในครั้งถัดไป ผู้ใช้ดูประวัติรอบประจำเดือนและการแจ้งเตือนได้ในหน้าปฏิทินจากเมนูบน LINE"},
         ],
     },
     # ------------------------------------------------------------------
@@ -88,22 +70,12 @@ MEMOMATE = {
     # Workflow figures (SVG ใน templates/partials/diagrams/ หรือรูปใน static)
     # ------------------------------------------------------------------
     "workflow": [
-        {"key": "agents", "tab": "Multi-Agent", "template": "partials/diagrams/agents.html",
-         "caption": "ภาพที่ 1 สถาปัตยกรรมหลายเอเจนต์ ข้อความจาก LINE ผ่านการตรวจสัญญาณอันตรายก่อน แล้ว Retrieval Agent ซึ่งเป็นตัวกลางเพียงตัวเดียว "
-                    "ดึงประวัติจากหน่วยความจำและส่งต่อให้เอเจนต์เฉพาะทาง เอเจนต์เฉพาะทางไม่สื่อสารกันเอง ผลลัพธ์กลับมาที่ตัวกลางให้ LLM เรียบเรียงเป็นคำตอบภาษาไทย"},
-        {"key": "figure3", "tab": "ภาพจากเค้าโครง", "image": "images/memomate/figures/system-architecture.png",
-         "caption": "ภาพที่ 2 สถาปัตยกรรมของระบบ (ภาพที่ 3 ในเค้าโครงโครงงาน) แบ่งเป็นส่วน Passive สำหรับตอบคำถามจากฐานความรู้ และส่วน Active สำหรับบันทึกรอบเดือนและแจ้งเตือน"},
+        {"key": "agents", "tab": "System", "template": "partials/diagrams/agents.html",
+         "caption": None},   # ไม่แสดงคำบรรยายใต้ภาพ
         {"key": "rag", "tab": "RAG", "template": "partials/diagrams/rag.html",
-         "caption": "ภาพที่ 3 การตอบคำถามความรู้ด้วย RAG คำถามแปลงเป็นเวกเตอร์ด้วย BGE-M3 ค้นหาด้วยค่าความคล้ายคลึงโคไซน์ใน Supabase (pgvector) "
-                    "แล้วส่งเนื้อหา k อันดับแรก คำสั่งระบบ และประวัติสนทนาให้ Qwen3.6-27B สร้างคำตอบพร้อมแหล่งอ้างอิง"},
-        {"key": "kb", "tab": "ฐานความรู้", "template": "partials/diagrams/kb.html",
-         "caption": "ภาพที่ 4 การสร้างฐานความรู้ เอกสาร PDF ถอดความด้วย pdf2docx และ pdfplumber หรือ Tesseract OCR สำหรับเอกสารสแกน "
-                    "หน้าเว็บ NHS และ WHO คัดลอกเนื้อหาโดยตรง จากนั้นแบ่งเป็นส่วนย่อย แปลงเป็นเวกเตอร์ และจัดเก็บพร้อมแหล่งที่มา"},
-        {"key": "cycle", "tab": "โมเดลรอบเดือน", "template": "partials/diagrams/cycle.html",
-         "caption": "ภาพที่ 5 การพัฒนาโมเดลทำนายรอบประจำเดือนตามแนวทาง TRIPOD+AI ทำความสะอาดข้อมูล FedCycle สร้างตัวแปรนำเข้า 15 ตัวจากรอบก่อนหน้าเท่านั้น "
-                    "ปรับพารามิเตอร์ด้วย Grid Search 120 ชุดบน GroupKFold แล้วเปรียบเทียบกับการนับ 28 วัน"},
-        {"key": "crispdm", "tab": "CRISP-DM", "template": "partials/diagrams/crispdm.html",
-         "caption": "ภาพที่ 6 ขั้นตอนการดำเนินการวิจัยตามกระบวนการมาตรฐาน CRISP-DM 6 ขั้นตอน (Shearer, 2000)"},
+         "caption": None},   # ไม่แสดงคำบรรยายใต้ภาพ
+        {"key": "kb", "tab": "Knowledge Base", "template": "partials/diagrams/kb.html",
+         "caption": None},   # ไม่แสดงคำบรรยายใต้ภาพ
     ],
     "tech": [
         {"group": "AI models", "icon": "sparkles", "items": [
@@ -144,23 +116,33 @@ MEMOMATE = {
 
     # ------------------------------------------------------------------
     # Team
+    # รูปภาพ: วางไฟล์รูปสี่เหลี่ยมจัตุรัส (เช่น 400x400 px) ไว้ที่ static/images/memomate/team/
+    # ชื่อไฟล์ woraphon.jpg, chayda.jpg, thanapong.jpg  (ถ้ายังไม่มีไฟล์ จะแสดงรูป placeholder ให้อัตโนมัติ)
     # ------------------------------------------------------------------
     "team": [
-        {"name": "วรพล พลตรี", "name_en": "Woraphon Pontri", "role": "ผู้วิจัย", "initials": "ว", "photo": None},
-        {"name": "ชญาดา ภาษาเวทย์", "name_en": "Chayda Pasawet", "role": "ผู้วิจัย", "initials": "ช", "photo": None},
+        {"name": "วรพล พลตรี", "name_en": "Woraphon Pontri", "role": "ผู้วิจัย", "initials": "ว", "photo": "images/memomate/team/woraphon.jpg"},
+        {"name": "ชญาดา ภาษาเวทย์", "name_en": "Chayda Pasawet", "role": "ผู้วิจัย", "initials": "ช", "photo": "images/memomate/team/chayda.jpg"},
     ],
     "advisors": [
-        {"name": "รศ.ดร.ธนพงศ์ อินทระ", "name_en": "Assoc. Prof. Dr. Thanapong Intharah", "role": "อาจารย์ที่ปรึกษาหลัก", "initials": "ธ", "photo": None},
+        {"name": "รศ.ดร.ธนพงศ์ อินทระ", "name_en": "Assoc. Prof. Dr. Thanapong Intharah", "role": "อาจารย์ที่ปรึกษาหลัก", "initials": "ธ", "photo": "images/memomate/team/thanapong.jpg"},
         # TODO เพิ่มอาจารย์ที่ปรึกษาร่วม (แพทย์เฉพาะทางสูติศาสตร์และนรีเวชวิทยา) ถ้าต้องการแสดงชื่อ
     ],
 
     # ------------------------------------------------------------------
     # Resources, poster
     # ------------------------------------------------------------------
+    # ลิงก์เอกสารและโครงงาน: ใส่ลิงก์ในช่อง "url" แล้วการ์ดจะกดเปิดลิงก์ได้ทันที (เปิดในแท็บใหม่)
+    # ถ้ายังเป็น None การ์ดจะแสดงป้าย "รอเพิ่มลิงก์" และกดไม่ได้
     "resources": [
-        {"icon": "file-text", "title": "เอกสารเค้าโครงโครงงาน", "text": "Form1 แบบรายงานเค้าโครงโครงงาน ฉบับเต็ม", "url": None, "action": "เปิดเอกสาร"},
-        {"icon": "message-square", "title": "MemoMate บน LINE", "text": "เพิ่มเพื่อนและทดลองถามคำถาม", "url": None, "action": "เปิด LINE"},
-        {"icon": "code-xml", "title": "Source code", "text": "n8n workflows, RAG และโมเดลทำนายรอบเดือน", "url": None, "action": "ดูบน GitHub"},
+        {"icon": "file-text", "title": "เอกสารเค้าโครง", "text": "เค้าโครงฉบับเต็ม (Form1 V8)",
+         "url": None,   # ← ใส่ลิงก์ตรงนี้ เช่น "https://drive.google.com/..."
+         "action": "เปิดเอกสาร"},
+        {"icon": "message-square", "title": "MemoMate บน LINE", "text": "เพิ่มเพื่อนและทดลองถามคำถาม",
+         "url": None,   # ← ใส่ลิงก์ตรงนี้ เช่น "https://lin.ee/..."
+         "action": "เพิ่มเพื่อนใน LINE"},
+        {"icon": "code-xml", "title": "Source code", "text": "n8n workflows, RAG และโมเดลทำนายรอบเดือน",
+         "url": None,   # ← ใส่ลิงก์ตรงนี้ เช่น "https://github.com/..."
+         "action": "ดูบน GitHub"},
     ],
     "poster": {"url": None, "image": None, "event": None},        # TODO
     "hotlines": [["1669", "การแพทย์ฉุกเฉิน"], ["1663", "ปรึกษาเรื่องเอดส์และท้องไม่พร้อม"], ["1300", "ศูนย์ช่วยเหลือสังคม"], ["1323", "สุขภาพจิต"]],

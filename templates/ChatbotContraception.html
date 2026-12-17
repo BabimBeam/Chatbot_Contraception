@@ -48,81 +48,71 @@
       <img src="{{ url_for('static', filename='images/memomate/logo.svg') }}" alt="" width="22" height="22">
       Project {{ m.brand }}
     </p>
-    <h1 class="page-title" id="page-title">{{ m.title_th }}</h1>
-    <p class="page-subtitle" lang="en">{{ m.title_en }}</p>
+    <h1 class="page-title" id="page-title" lang="en">{{ m.title_en }}</h1>
+    <p class="page-subtitle page-subtitle--th" lang="th">{{ m.title_th }}</p>
 
   </div>
 
-  <!-- Teaser figure: ตัวอย่างบทสนทนาใน LINE -->
-  <div class="container">
-    <figure class="teaser reveal">
-      <div class="teaser__stage">
-        <div class="note note--left" aria-hidden="true">
-          <span class="note__icon">{{ icon('bot') }}</span>
-          <span><b>Retrieval Agent</b>วิเคราะห์ข้อความแล้วส่งต่อให้เอเจนต์ที่รับผิดชอบ</span>
-        </div>
-        <div class="note note--left2" aria-hidden="true">
-          <span class="note__icon">{{ icon('scan-search') }}</span>
-          <span><b>ค้นจากฐานความรู้</b>14 แหล่งจาก WHO, CDC, NHS และกรมควบคุมโรค</span>
-        </div>
-
-        <div class="phone" aria-label="ตัวอย่างบทสนทนากับ MemoMate ใน LINE">
-          <div class="phone__notch" aria-hidden="true"></div>
-          <div class="phone__screen">
-            <div class="chat__head">
-              <span class="chat__back" aria-hidden="true">{{ icon('chevron-left') }}</span>
-              <img class="chat__avatar" src="{{ url_for('static', filename='images/memomate/logo.svg') }}" alt="" width="30" height="30">
-              <div><strong>{{ m.brand }}</strong><small>ที่ปรึกษาการคุมกำเนิด</small></div>
-            </div>
-            <div class="chat__body" data-chat aria-live="polite">
-              <noscript>
-                <div class="msg msg--user"><p>ลืมกินยาคุม 1 วัน ต้องทำอย่างไร</p></div>
-                <div class="msg msg--bot"><p>ให้กินเม็ดที่ลืมทันทีที่นึกได้ แล้วกินเม็ดถัดไปตามเวลาเดิมค่ะ</p></div>
-              </noscript>
-            </div>
-            <div class="chat__input" aria-hidden="true"><span>Aa</span>{{ icon('send') }}</div>
-          </div>
-        </div>
-
-        <div class="note note--right" aria-hidden="true">
-          <span class="note__icon note__icon--pink">{{ icon('book-open-text') }}</span>
-          <span><b>ระบุแหล่งอ้างอิง</b>คำตอบสร้างจากเอกสารที่ค้นคืนได้เท่านั้น</span>
-        </div>
-        <div class="note note--right2" aria-hidden="true">
-          <span class="note__icon note__icon--pink">{{ icon('calendar-heart') }}</span>
-          <span><b>ทำนายรอบเดือน</b>Random Forest พร้อมช่วงที่เป็นไปได้</span>
-        </div>
-      </div>
-      <figcaption>
-        <span>ตัวอย่างบทสนทนา: ถามเรื่องลืมกินยาคุม (Knowledge Agent) และแจ้งวันมีประจำเดือน (Menstruation Agent)</span>
-        <button class="text-btn" type="button" data-chat-replay>{{ icon('rotate-ccw') }} เล่นอีกครั้ง</button>
-      </figcaption>
-    </figure>
-  </div>
 </section>
 
 
 {# ================================================================
-   2. ABSTRACT
+   2. HOW IT WORKS (left) + SAMPLE LINE CHAT (right)
    ================================================================ #}
+{% set hw = m.how_it_works %}
 <section class="section" id="abstract" aria-labelledby="abstract-title">
-  <div class="container split">
-    <div class="split__side reveal">
-      <h2 class="h2" id="abstract-title">บทคัดย่อ</h2>
-      <p class="split__note">ภาพรวมการทำงานของแชตบอต MemoMate</p>
-      <div class="lang" role="tablist" aria-label="ภาษาของบทคัดย่อ">
-        <button type="button" role="tab" class="lang__btn is-active" aria-selected="true" aria-controls="abs-th" id="tab-th">ภาษาไทย</button>
-        <button type="button" role="tab" class="lang__btn" aria-selected="false" aria-controls="abs-en" id="tab-en" tabindex="-1">English</button>
+  <div class="container how-grid">
+    <div class="how-col reveal">
+      <h2 class="h2" id="abstract-title">MemoMate ทำงานอย่างไร</h2>
+      <p class="split__note">ภาพรวมการทำงานของโครงงานทั้งหมด ตั้งแต่ผู้ใช้ส่งข้อความจนได้รับคำตอบ</p>
+      <div class="how how--th" lang="th">
+        <p class="how__intro">{{ hw.intro }}</p>
+        <ol class="how__steps">
+          {# แต่ละขั้นกดเพื่อแผ่ออก (เปิดได้ทีละข้อ) ; ถ้าปิด JavaScript จะแสดงทุกข้อ #}
+          {% for st in hw.steps %}
+          <li class="how__step" data-step>
+            <span class="how__num" aria-hidden="true">{{ loop.index }}</span>
+            <div class="how__body">
+              <h3>
+                <button class="how__toggle" type="button" aria-expanded="false" aria-controls="how-step-{{ loop.index }}" data-step-toggle>
+                  {{ icon(st.icon) }} <span>{{ st.title }}</span>
+                  {{ icon('chevron-right', 'how__chev') }}
+                </button>
+              </h3>
+              <div class="how__panel" id="how-step-{{ loop.index }}" data-step-panel>
+                <div><p>{{ st.text }}</p></div>
+              </div>
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
       </div>
     </div>
-    <div class="split__main reveal">
-      <div class="abstract abstract--th" id="abs-th" role="tabpanel" aria-labelledby="tab-th" lang="th">
-        {% for p in m.abstract.th %}<p>{{ p }}</p>{% endfor %}
-      </div>
-      <div class="abstract" id="abs-en" role="tabpanel" aria-labelledby="tab-en" lang="en" hidden>
-        {% for p in m.abstract.en %}<p>{{ p }}</p>{% endfor %}
+
+    <!-- ตัวอย่างบทสนทนาใน LINE (อยู่ข้างคำอธิบายการทำงาน) -->
+    <aside class="how-demo reveal" aria-label="ตัวอย่างบทสนทนา">
+      <figure class="demo">
+        <div class="demo__stage">
+    <div class="phone" aria-label="ตัวอย่างบทสนทนากับ MemoMate ใน LINE">
+      <div class="phone__notch" aria-hidden="true"></div>
+      <div class="phone__screen">
+        <div class="chat__head">
+          <span class="chat__back" aria-hidden="true">{{ icon('chevron-left') }}</span>
+          <img class="chat__avatar" src="{{ url_for('static', filename='images/memomate/logo.svg') }}" alt="" width="30" height="30">
+          <div><strong>{{ m.brand }}</strong><small>ที่ปรึกษาการคุมกำเนิด</small></div>
+        </div>
+        <div class="chat__body" data-chat aria-live="polite">
+          <noscript>
+            <div class="msg msg--user"><p>ลืมกินยาคุม 1 วัน ต้องทำอย่างไร</p></div>
+            <div class="msg msg--bot"><p>ให้กินเม็ดที่ลืมทันทีที่นึกได้ แล้วกินเม็ดถัดไปตามเวลาเดิมค่ะ</p></div>
+          </noscript>
+        </div>
+        <div class="chat__input" aria-hidden="true"><span>Aa</span>{{ icon('send') }}</div>
       </div>
     </div>
+        </div>
+      </figure>
+    </aside>
   </div>
 </section>
 
@@ -133,7 +123,7 @@
 <section class="section section--tint" id="features" aria-labelledby="features-title">
   <div class="container">
     <header class="section-head reveal">
-      <h2 class="h2" id="features-title">ความสามารถของแชตบอต 5 ด้าน</h2>
+      <h2 class="h2" id="features-title" lang="en">Features</h2>
       <p>ใช้งานผ่าน LINE Official Account ได้ทันทีโดยไม่ต้องติดตั้งแอปเพิ่ม</p>
     </header>
     <ul class="caps">
@@ -158,37 +148,12 @@
 
 
 {# ================================================================
-   4. RESOURCES
+   4. WORKFLOW (figures + knowledge sources + technology)
    ================================================================ #}
-<section class="section" id="resources" aria-labelledby="resources-title">
+<section class="section" id="workflow" aria-labelledby="workflow-title">
   <div class="container">
     <header class="section-head reveal">
-      <h2 class="h2" id="resources-title">เอกสารและลิงก์ของโครงงาน</h2>
-    </header>
-    <ul class="resources">
-      {% for r in m.resources %}
-      <li class="reveal">
-        {% if r.url %}<a class="resource" href="{{ r.url }}" target="_blank" rel="noopener">{% else %}<div class="resource resource--off">{% endif %}
-          <span class="resource__icon">{{ icon(r.icon) }}</span>
-          <h3>{{ r.title }}</h3>
-          <p>{{ r.text }}</p>
-          {% if r.url %}<span class="resource__action">{{ r.action }} {{ icon('arrow-up-right') }}</span>
-          {% else %}<span class="resource__soon">รอเพิ่มลิงก์</span>{% endif %}
-        {% if r.url %}</a>{% else %}</div>{% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
-
-
-{# ================================================================
-   5. WORKFLOW (figures + knowledge sources + technology)
-   ================================================================ #}
-<section class="section section--tint" id="workflow" aria-labelledby="workflow-title">
-  <div class="container">
-    <header class="section-head reveal">
-      <h2 class="h2" id="workflow-title">สถาปัตยกรรมและขั้นตอนการทำงาน</h2>
+      <h2 class="h2" id="workflow-title" lang="en">Workflow</h2>
       <p>เลือกแผนภาพเพื่อดูรายละเอียด และแตะที่ภาพเพื่อขยาย</p>
     </header>
 
@@ -210,13 +175,13 @@
           <span class="fig__zoom-hint">{{ icon('maximize-2') }} ขยาย</span>
         </button>
         {% else %}
-        <button class="fig__zoom" type="button" data-zoom data-zoom-caption="{{ f.caption }}" aria-label="ขยาย {{ f.tab }}">
+        <button class="fig__zoom" type="button" data-zoom data-zoom-caption="{{ f.caption or f.tab }}" aria-label="ขยาย {{ f.tab }}">
           <span class="fig__scroll">{% include f.template %}</span>
           <span class="fig__zoom-hint">{{ icon('maximize-2') }} ขยาย</span>
         </button>
         <p class="fig__swipe">เลื่อนซ้ายขวาเพื่อดูทั้งภาพ หรือแตะเพื่อขยาย</p>
         {% endif %}
-        <figcaption>{{ f.caption }}</figcaption>
+        {% if f.caption %}<figcaption>{{ f.caption }}</figcaption>{% endif %}
       </figure>
       {% endfor %}
     </div>
@@ -246,6 +211,35 @@
       </div>
       {% endfor %}
     </div>
+  </div>
+</section>
+
+
+{# ================================================================
+   5. RESOURCES (below the architecture)
+   ================================================================ #}
+<section class="section section--tint resources-section" id="resources" aria-labelledby="resources-title">
+  <div class="container">
+    <header class="section-head section-head--center reveal">
+      <h2 class="h2" id="resources-title" lang="en">Main Content</h2>
+    </header>
+    <ul class="resources">
+      {# ใส่ลิงก์ที่ memomate_data.py → resources → url  ;  มีลิงก์ → เปิดแท็บใหม่ ; ยังไม่มีลิงก์ → กดแล้วการ์ดส่ายเบา ๆ #}
+      {% for r in m.resources %}
+      <li class="reveal">
+        {% if r.url %}
+        <a class="resource" href="{{ r.url }}" target="_blank" rel="noopener" aria-label="{{ r.title }}: {{ r.action }} (เปิดในแท็บใหม่)">
+        {% else %}
+        <button type="button" class="resource resource--pending" data-pending title="ยังไม่ได้ใส่ลิงก์" aria-label="{{ r.title }}: ยังไม่ได้ใส่ลิงก์">
+        {% endif %}
+          <span class="resource__icon">{{ icon(r.icon) }}</span>
+          <span class="resource__title">{{ r.title }}</span>
+          <span class="resource__text">{{ r.text }}</span>
+          <span class="resource__action">{{ r.action }} {{ icon('arrow-up-right') }}</span>
+        {% if r.url %}</a>{% else %}</button>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 
@@ -286,14 +280,16 @@
 <section class="section section--tint team-section" id="team" aria-labelledby="team-title">
   <div class="container">
     <header class="section-head section-head--center reveal">
-      <h2 class="h2" id="team-title">ทีมผู้วิจัย</h2>
-      <p>{{ m.course }}, {{ m.academic_year }}</p>
+      <h2 class="h2" id="team-title">Members</h2>
     </header>
     <ul class="team">
       {% for t in m.team + m.advisors %}
       <li class="member reveal{% if t in m.advisors %} member--advisor{% endif %}">
-        {% if t.photo %}<img class="member__photo" src="{{ url_for('static', filename=t.photo) }}" alt="{{ t.name }}" width="96" height="96">
-        {% else %}<span class="member__avatar" aria-hidden="true">{{ t.initials }}</span>{% endif %}
+        {# รูปสมาชิก: ถ้ายังไม่มีไฟล์รูป จะแสดง placeholder.svg แทน #}
+        {% set placeholder = url_for('static', filename='images/memomate/team/placeholder.svg') %}
+        <img class="member__photo" src="{{ url_for('static', filename=t.photo) if t.photo else placeholder }}"
+             alt="รูปของ {{ t.name }}" width="120" height="120" loading="lazy"
+             onerror="this.onerror=null;this.src='{{ placeholder }}';this.classList.add('is-placeholder')">
         <h3>{{ t.name }}</h3>
         <p class="member__en" lang="en">{{ t.name_en }}</p>
         <span class="member__role">{{ t.role }}</span>
