@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% from "partials/macros.html" import icon %}
 {% set m = memomate %}
+{% set domain_names = {'contraception': 'วิธีการคุมกำเนิด', 'std': 'โรคติดต่อทางเพศสัมพันธ์', 'cycle': 'อนามัยการเจริญพันธุ์และรอบประจำเดือน'} %}
 
-{% block title %}{{ m.project_label }}: {{ m.title }}{% endblock %}
-{% block description %}{{ m.subtitle }}{% endblock %}
+{% block title %}{{ m.brand }}: {{ m.title_th }}{% endblock %}
+{% block description %}{{ m.title_en }}{% endblock %}
 {% block favicon %}<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/memomate/logo.svg') }}">{% endblock %}
 {% block body_class %}mm{% endblock %}
 
@@ -17,19 +18,17 @@
 {% block header %}
 <header class="nav" data-nav>
   <div class="nav__inner container">
-    <a class="brand" href="#top" aria-label="{{ m.project_label }}, back to top">
+    <a class="brand" href="#top" aria-label="{{ m.brand }}, กลับขึ้นด้านบน">
       <img src="{{ url_for('static', filename='images/memomate/logo.svg') }}" alt="" width="32" height="32">
       <span class="brand__name">{{ m.brand }}</span>
     </a>
-    <nav class="nav__menu" id="nav-menu" aria-label="Sections">
+    <nav class="nav__menu" id="nav-menu" aria-label="หัวข้อในหน้า">
       <ul>
-        {% for item in m.nav %}
-        <li><a href="#{{ item.id }}" data-nav-link>{{ item.label }}</a></li>
-        {% endfor %}
+        {% for item in m.nav %}<li><a href="#{{ item.id }}" data-nav-link>{{ item.label }}</a></li>{% endfor %}
       </ul>
     </nav>
     <button class="nav__toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle>
-      <span class="sr-only">Open menu</span>
+      <span class="sr-only">เปิดเมนู</span>
       {{ icon('menu', 'nav__toggle-open') }}
       {{ icon('x', 'nav__toggle-close') }}
     </button>
@@ -47,57 +46,37 @@
   <div class="container title-block__inner">
     <p class="project-pill">
       <img src="{{ url_for('static', filename='images/memomate/logo.svg') }}" alt="" width="22" height="22">
-      {{ m.project_label }}
+      Project {{ m.brand }}
     </p>
-    <h1 class="page-title" id="page-title">{{ m.title }}</h1>
-    <p class="page-subtitle">{{ m.subtitle }}</p>
+    <h1 class="page-title" id="page-title">{{ m.title_th }}</h1>
+    <p class="page-subtitle" lang="en">{{ m.title_en }}</p>
 
-    <ul class="authors" aria-label="Team">
-      {% for t in m.team %}
-      <li><strong>{{ t.name }}</strong><span>{{ t.role }}</span></li>
-      {% endfor %}
-    </ul>
-    <p class="affiliation">{{ icon('building-2') }} {{ m.affiliation }}</p>
-
-    <ul class="link-row" aria-label="Project links">
-      {% for l in m.links %}
-      <li>
-        {% if l.url %}
-        <a class="link-pill" href="{{ l.url }}" target="_blank" rel="noopener">{{ icon(l.icon) }} {{ l.label }}</a>
-        {% elif l.section %}
-        <a class="link-pill link-pill--soft" href="#{{ l.section }}">{{ icon(l.icon) }} {{ l.label }}</a>
-        {% else %}
-        <span class="link-pill link-pill--off" title="Link to be added">{{ icon(l.icon) }} {{ l.label }} <small>soon</small></span>
-        {% endif %}
-      </li>
-      {% endfor %}
-    </ul>
   </div>
 
-  <!-- Teaser figure: sample LINE conversation -->
+  <!-- Teaser figure: ตัวอย่างบทสนทนาใน LINE -->
   <div class="container">
     <figure class="teaser reveal">
       <div class="teaser__stage">
         <div class="note note--left" aria-hidden="true">
-          <span class="note__icon">{{ icon('scan-search') }}</span>
-          <span><b>Retrieves</b>passages from guidelines with semantic search</span>
+          <span class="note__icon">{{ icon('bot') }}</span>
+          <span><b>Retrieval Agent</b>วิเคราะห์ข้อความแล้วส่งต่อให้เอเจนต์ที่รับผิดชอบ</span>
         </div>
         <div class="note note--left2" aria-hidden="true">
-          <span class="note__icon">{{ icon('sparkles') }}</span>
-          <span><b>Generates</b>a plain-language answer with an LLM</span>
+          <span class="note__icon">{{ icon('scan-search') }}</span>
+          <span><b>ค้นจากฐานความรู้</b>14 แหล่งจาก WHO, CDC, NHS และกรมควบคุมโรค</span>
         </div>
 
-        <div class="phone" aria-label="Sample conversation with Memomate in LINE">
+        <div class="phone" aria-label="ตัวอย่างบทสนทนากับ MemoMate ใน LINE">
           <div class="phone__notch" aria-hidden="true"></div>
           <div class="phone__screen">
             <div class="chat__head">
               <span class="chat__back" aria-hidden="true">{{ icon('chevron-left') }}</span>
               <img class="chat__avatar" src="{{ url_for('static', filename='images/memomate/logo.svg') }}" alt="" width="30" height="30">
-              <div><strong>{{ m.brand }}</strong><small>AI Contraception Counselor</small></div>
+              <div><strong>{{ m.brand }}</strong><small>ที่ปรึกษาการคุมกำเนิด</small></div>
             </div>
             <div class="chat__body" data-chat aria-live="polite">
               <noscript>
-                <div class="msg msg--user"><p>ลืมกินยาคุมไป 1 เม็ด ต้องทำยังไงคะ</p></div>
+                <div class="msg msg--user"><p>ลืมกินยาคุม 1 วัน ต้องทำอย่างไร</p></div>
                 <div class="msg msg--bot"><p>ให้กินเม็ดที่ลืมทันทีที่นึกได้ แล้วกินเม็ดถัดไปตามเวลาเดิมค่ะ</p></div>
               </noscript>
             </div>
@@ -107,20 +86,21 @@
 
         <div class="note note--right" aria-hidden="true">
           <span class="note__icon note__icon--pink">{{ icon('book-open-text') }}</span>
-          <span><b>Cites</b>the source, such as WHO Family Planning Handbook 2022</span>
+          <span><b>ระบุแหล่งอ้างอิง</b>คำตอบสร้างจากเอกสารที่ค้นคืนได้เท่านั้น</span>
         </div>
         <div class="note note--right2" aria-hidden="true">
-          <span class="note__icon note__icon--pink">{{ icon('message-square') }}</span>
-          <span><b>Replies</b>inside LINE, where users already chat</span>
+          <span class="note__icon note__icon--pink">{{ icon('calendar-heart') }}</span>
+          <span><b>ทำนายรอบเดือน</b>Random Forest พร้อมช่วงที่เป็นไปได้</span>
         </div>
       </div>
       <figcaption>
-        <span>Sample conversation: Memomate explains what to do after a missed contraceptive pill and cites the guideline it used.</span>
-        <button class="text-btn" type="button" data-chat-replay>{{ icon('rotate-ccw') }} Replay</button>
+        <span>ตัวอย่างบทสนทนา: ถามเรื่องลืมกินยาคุม (Knowledge Agent) และแจ้งวันมีประจำเดือน (Menstruation Agent)</span>
+        <button class="text-btn" type="button" data-chat-replay>{{ icon('rotate-ccw') }} เล่นอีกครั้ง</button>
       </figcaption>
     </figure>
   </div>
 </section>
+
 
 {# ================================================================
    2. ABSTRACT
@@ -128,64 +108,72 @@
 <section class="section" id="abstract" aria-labelledby="abstract-title">
   <div class="container split">
     <div class="split__side reveal">
-      <h2 class="h2" id="abstract-title">Abstract</h2>
-      <div class="lang" role="tablist" aria-label="Abstract language">
-        <button type="button" role="tab" class="lang__btn is-active" aria-selected="true" aria-controls="abs-en" id="tab-en" data-lang="en">English</button>
-        <button type="button" role="tab" class="lang__btn" aria-selected="false" aria-controls="abs-th" id="tab-th" data-lang="th" tabindex="-1">ภาษาไทย</button>
+      <h2 class="h2" id="abstract-title">บทคัดย่อ</h2>
+      <p class="split__note">ภาพรวมการทำงานของแชตบอต MemoMate</p>
+      <div class="lang" role="tablist" aria-label="ภาษาของบทคัดย่อ">
+        <button type="button" role="tab" class="lang__btn is-active" aria-selected="true" aria-controls="abs-th" id="tab-th">ภาษาไทย</button>
+        <button type="button" role="tab" class="lang__btn" aria-selected="false" aria-controls="abs-en" id="tab-en" tabindex="-1">English</button>
       </div>
     </div>
     <div class="split__main reveal">
-      <div class="abstract" id="abs-en" role="tabpanel" aria-labelledby="tab-en" lang="en">
-        {% for p in m.abstract.en %}<p>{{ p }}</p>{% endfor %}
-      </div>
-      <div class="abstract abstract--th" id="abs-th" role="tabpanel" aria-labelledby="tab-th" lang="th" hidden>
+      <div class="abstract abstract--th" id="abs-th" role="tabpanel" aria-labelledby="tab-th" lang="th">
         {% for p in m.abstract.th %}<p>{{ p }}</p>{% endfor %}
       </div>
-      <div class="keywords">
-        <span class="keywords__label">{{ icon('tag') }} Keywords</span>
-        <ul>{% for k in m.keywords %}<li>{{ k }}</li>{% endfor %}</ul>
+      <div class="abstract" id="abs-en" role="tabpanel" aria-labelledby="tab-en" lang="en" hidden>
+        {% for p in m.abstract.en %}<p>{{ p }}</p>{% endfor %}
       </div>
     </div>
   </div>
+</section>
 
+
+{# ================================================================
+   3. CAPABILITIES
+   ================================================================ #}
+<section class="section section--tint" id="features" aria-labelledby="features-title">
   <div class="container">
-    <ul class="highlights">
-      {% for h in m.highlights %}
-      <li class="highlight reveal">
-        <span class="highlight__icon">{{ icon(h.icon) }}</span>
-        <h3>{{ h.title }}</h3>
-        <p>{{ h.text }}</p>
+    <header class="section-head reveal">
+      <h2 class="h2" id="features-title">ความสามารถของแชตบอต 5 ด้าน</h2>
+      <p>ใช้งานผ่าน LINE Official Account ได้ทันทีโดยไม่ต้องติดตั้งแอปเพิ่ม</p>
+    </header>
+    <ul class="caps">
+      {% for c in m.capabilities %}
+      <li class="cap reveal{% if loop.first %} cap--wide{% endif %}">
+        <div class="cap__top">
+          <span class="cap__icon">{{ icon(c.icon) }}</span>
+          <span class="cap__tag">{{ c.tag }}</span>
+        </div>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.text }}</p>
+        {% if loop.last %}
+        <ul class="hotlines" aria-label="สายด่วน">
+          {% for h in m.hotlines %}<li><b>{{ h[0] }}</b>{{ h[1] }}</li>{% endfor %}
+        </ul>
+        {% endif %}
       </li>
       {% endfor %}
     </ul>
   </div>
 </section>
 
+
 {# ================================================================
-   3. RESOURCES (main content links)
+   4. RESOURCES
    ================================================================ #}
-<section class="section section--tint" id="resources" aria-labelledby="resources-title">
+<section class="section" id="resources" aria-labelledby="resources-title">
   <div class="container">
     <header class="section-head reveal">
-      <h2 class="h2" id="resources-title">Project resources</h2>
-      <p>Documentation, the working assistant and the code behind it.</p>
+      <h2 class="h2" id="resources-title">เอกสารและลิงก์ของโครงงาน</h2>
     </header>
     <ul class="resources">
       {% for r in m.resources %}
       <li class="reveal">
-        {% if r.url %}
-        <a class="resource" href="{{ r.url }}" target="_blank" rel="noopener">
-        {% else %}
-        <div class="resource resource--off">
-        {% endif %}
+        {% if r.url %}<a class="resource" href="{{ r.url }}" target="_blank" rel="noopener">{% else %}<div class="resource resource--off">{% endif %}
           <span class="resource__icon">{{ icon(r.icon) }}</span>
           <h3>{{ r.title }}</h3>
           <p>{{ r.text }}</p>
-          {% if r.url %}
-          <span class="resource__action">{{ r.action }} {{ icon('arrow-up-right') }}</span>
-          {% else %}
-          <span class="resource__soon">Link to be added</span>
-          {% endif %}
+          {% if r.url %}<span class="resource__action">{{ r.action }} {{ icon('arrow-up-right') }}</span>
+          {% else %}<span class="resource__soon">รอเพิ่มลิงก์</span>{% endif %}
         {% if r.url %}</a>{% else %}</div>{% endif %}
       </li>
       {% endfor %}
@@ -193,45 +181,19 @@
   </div>
 </section>
 
-{# ================================================================
-   4. TEAM
-   ================================================================ #}
-<section class="section" id="team" aria-labelledby="team-title">
-  <div class="container">
-    <header class="section-head reveal">
-      <h2 class="h2" id="team-title">Team</h2>
-      <p>{{ m.affiliation }}</p>
-    </header>
-    <ul class="team">
-      {% for t in m.team %}
-      <li class="member reveal">
-        {% if t.photo %}
-        <img class="member__photo" src="{{ url_for('static', filename=t.photo) }}" alt="{{ t.name }}" width="96" height="96">
-        {% else %}
-        <span class="member__avatar" aria-hidden="true">{{ t.initials }}</span>
-        {% endif %}
-        <h3>{{ t.name }}</h3>
-        <span class="member__role">{{ t.role }}</span>
-        <p>{{ t.detail }}</p>
-        {% if t.url %}<a class="member__link" href="{{ t.url }}" target="_blank" rel="noopener">{{ t.url_label or 'Profile' }} {{ icon('arrow-up-right') }}</a>{% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
 
 {# ================================================================
-   5. WORKFLOW (tabbed figures + lightbox)
+   5. WORKFLOW (figures + knowledge sources + technology)
    ================================================================ #}
 <section class="section section--tint" id="workflow" aria-labelledby="workflow-title">
   <div class="container">
     <header class="section-head reveal">
-      <h2 class="h2" id="workflow-title">Workflow</h2>
-      <p>How Memomate answers questions, builds its knowledge base and tracks cycles. Select a figure to enlarge it.</p>
+      <h2 class="h2" id="workflow-title">สถาปัตยกรรมและขั้นตอนการทำงาน</h2>
+      <p>เลือกแผนภาพเพื่อดูรายละเอียด และแตะที่ภาพเพื่อขยาย</p>
     </header>
 
     <div class="figs reveal">
-      <div class="figs__tabs" role="tablist" aria-label="Workflow figures">
+      <div class="figs__tabs" role="tablist" aria-label="แผนภาพ">
         {% for f in m.workflow %}
         <button type="button" role="tab" class="figs__tab{% if loop.first %} is-active{% endif %}"
                 id="fig-tab-{{ f.key }}" aria-controls="fig-{{ f.key }}" aria-selected="{{ 'true' if loop.first else 'false' }}"
@@ -242,26 +204,51 @@
       </div>
       {% for f in m.workflow %}
       <figure class="fig" id="fig-{{ f.key }}" role="tabpanel" aria-labelledby="fig-tab-{{ f.key }}" {% if not loop.first %}hidden{% endif %}>
-        <button class="fig__zoom" type="button" data-zoom data-zoom-caption="{{ f.caption }}" aria-label="Enlarge {{ f.tab }}">
-          <span class="fig__scroll">{% include f.template %}</span>
-          <span class="fig__zoom-hint">{{ icon('maximize-2') }} Enlarge</span>
+        {% if f.image %}
+        <button class="fig__zoom" type="button" data-zoom data-zoom-src="{{ url_for('static', filename=f.image) }}" data-zoom-caption="{{ f.caption }}" aria-label="ขยาย {{ f.tab }}">
+          <span class="fig__scroll"><img class="fig__img" src="{{ url_for('static', filename=f.image) }}" alt="{{ f.caption }}" loading="lazy"></span>
+          <span class="fig__zoom-hint">{{ icon('maximize-2') }} ขยาย</span>
         </button>
-        <p class="fig__swipe">Swipe sideways to see the whole figure, or tap it to enlarge.</p>
+        {% else %}
+        <button class="fig__zoom" type="button" data-zoom data-zoom-caption="{{ f.caption }}" aria-label="ขยาย {{ f.tab }}">
+          <span class="fig__scroll">{% include f.template %}</span>
+          <span class="fig__zoom-hint">{{ icon('maximize-2') }} ขยาย</span>
+        </button>
+        <p class="fig__swipe">เลื่อนซ้ายขวาเพื่อดูทั้งภาพ หรือแตะเพื่อขยาย</p>
+        {% endif %}
         <figcaption>{{ f.caption }}</figcaption>
       </figure>
       {% endfor %}
     </div>
 
-    <div class="sources reveal">
-      <h3>Guideline sources in the knowledge base</h3>
-      <ul>
-        {% for s in m.sources %}
-        <li><span class="sources__org">{{ s.org }}</span><span class="sources__title">{{ s.title }}</span><span class="sources__year">{{ s.year }}</span></li>
-        {% endfor %}
-      </ul>
+    <div class="kb reveal" id="knowledge">
+      <div class="kb__head">
+        <h3 class="h3">ฐานความรู้ 14 แหล่ง</h3>
+        <p>ผ่านการตรวจสอบโดยแพทย์หรือพยาบาลผู้เชี่ยวชาญก่อนนำเข้าสู่ระบบ</p>
+      </div>
+      {% for key, name in domain_names.items() %}
+      <div class="kb__group">
+        <h4>{{ name }}</h4>
+        <ul>
+          {% for s in m.sources if s.domain == key %}
+          <li><span class="kb__org">{{ s.org }}</span><span class="kb__title">{{ s.title }}</span><span class="kb__fmt">{{ s.format }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="tech reveal">
+      {% for g in m.tech %}
+      <div class="tech__group">
+        <h3>{{ icon(g.icon) }} {{ g.group }}</h3>
+        <ul>{% for t in g['items'] %}<li><b>{{ t.name }}</b><span>{{ t.note }}</span></li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
     </div>
   </div>
 </section>
+
 
 {# ================================================================
    6. POSTER
@@ -270,8 +257,8 @@
   <div class="container split split--media">
     <div class="reveal">
       {% if m.poster.image %}
-      <button class="poster" type="button" data-zoom data-zoom-src="{{ url_for('static', filename=m.poster.image) }}" data-zoom-caption="Project poster" aria-label="Enlarge poster">
-        <img src="{{ url_for('static', filename=m.poster.image) }}" alt="Memomate project poster" loading="lazy">
+      <button class="poster" type="button" data-zoom data-zoom-src="{{ url_for('static', filename=m.poster.image) }}" data-zoom-caption="โปสเตอร์โครงงาน" aria-label="ขยายโปสเตอร์">
+        <img src="{{ url_for('static', filename=m.poster.image) }}" alt="โปสเตอร์โครงงาน MemoMate" loading="lazy">
       </button>
       {% else %}
       <div class="poster poster--empty" aria-hidden="true">
@@ -283,82 +270,45 @@
       {% endif %}
     </div>
     <div class="reveal">
-      <h2 class="h2" id="poster-title">Project poster</h2>
-      {% if m.poster.event %}<p class="lead">Presented at {{ m.poster.event }}.</p>{% endif %}
-      <p class="muted">A one-page summary of the problem, system design and evaluation plan.</p>
-      {% if m.poster.url %}
-      <a class="btn btn--primary" href="{{ m.poster.url }}" target="_blank" rel="noopener">{{ icon('download') }} Open poster (PDF)</a>
-      {% else %}
-      <p class="soon">{{ icon('clock-3') }} The poster file will be added here.</p>
-      {% endif %}
+      <h2 class="h2" id="poster-title">โปสเตอร์โครงงาน</h2>
+      {% if m.poster.event %}<p class="lead">นำเสนอใน {{ m.poster.event }}</p>{% endif %}
+      <p class="muted">สรุปปัญหา การออกแบบระบบ และแผนการประเมินผลในหน้าเดียว</p>
+      {% if m.poster.url %}<a class="btn btn--primary" href="{{ m.poster.url }}" target="_blank" rel="noopener">{{ icon('download') }} เปิดโปสเตอร์ (PDF)</a>
+      {% else %}<p class="soon">{{ icon('clock-3') }} จะเพิ่มไฟล์โปสเตอร์ที่นี่</p>{% endif %}
     </div>
   </div>
 </section>
 
-{# ================================================================
-   7. PRESENTATION VIDEO
-   ================================================================ #}
-<section class="section section--tint" id="presentation" aria-labelledby="presentation-title">
-  <div class="container narrow">
-    <header class="section-head section-head--center reveal">
-      <h2 class="h2" id="presentation-title">Project presentation</h2>
-    </header>
-    <figure class="video reveal">
-      {% if m.video.youtube_id %}
-      <div class="video__frame">
-        <iframe src="https://www.youtube-nocookie.com/embed/{{ m.video.youtube_id }}" title="Memomate project presentation"
-                loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
-      </div>
-      {% else %}
-      <div class="video__frame video__frame--empty">
-        <span class="video__play" aria-hidden="true">{{ icon('play') }}</span>
-        <span>The presentation video will be added here.</span>
-      </div>
-      {% endif %}
-      {% if m.video.caption %}<figcaption>{{ m.video.caption }}</figcaption>{% endif %}
-    </figure>
-  </div>
-</section>
 
 {# ================================================================
-   8. ACTIVITIES & ACHIEVEMENTS
+   7. TEAM (bottom of page, centered)
    ================================================================ #}
-<section class="section" id="achievements" aria-labelledby="achievements-title">
+<section class="section section--tint team-section" id="team" aria-labelledby="team-title">
   <div class="container">
-    <header class="section-head reveal">
-      <h2 class="h2" id="achievements-title">Activities &amp; achievements</h2>
-      <p>Competitions, presentations and certificates.</p>
+    <header class="section-head section-head--center reveal">
+      <h2 class="h2" id="team-title">ทีมผู้วิจัย</h2>
+      <p>{{ m.course }}, {{ m.academic_year }}</p>
     </header>
-    {% if m.achievements %}
-    <ul class="awards">
-      {% for a in m.achievements %}
-      <li class="award reveal">
-        <button type="button" class="award__img" data-zoom data-zoom-src="{{ url_for('static', filename=a.image) }}" data-zoom-caption="{{ a.title }}" aria-label="Enlarge {{ a.title }}">
-          <img src="{{ url_for('static', filename=a.image) }}" alt="{{ a.title }}" loading="lazy">
-        </button>
-        <div class="award__text">
-          <span class="award__year">{{ a.year }}</span>
-          <h3>{{ a.title }}</h3>
-          <p>{{ a.event }}</p>
-          {% if a.url %}<a href="{{ a.url }}" target="_blank" rel="noopener">View certificate {{ icon('arrow-up-right') }}</a>{% endif %}
-        </div>
+    <ul class="team">
+      {% for t in m.team + m.advisors %}
+      <li class="member reveal{% if t in m.advisors %} member--advisor{% endif %}">
+        {% if t.photo %}<img class="member__photo" src="{{ url_for('static', filename=t.photo) }}" alt="{{ t.name }}" width="96" height="96">
+        {% else %}<span class="member__avatar" aria-hidden="true">{{ t.initials }}</span>{% endif %}
+        <h3>{{ t.name }}</h3>
+        <p class="member__en" lang="en">{{ t.name_en }}</p>
+        <span class="member__role">{{ t.role }}</span>
       </li>
       {% endfor %}
     </ul>
-    {% else %}
-    <div class="empty reveal">
-      <span class="empty__icon">{{ icon('award') }}</span>
-      <p>Achievements and certificates will be listed here as the project is presented.</p>
-    </div>
-    {% endif %}
   </div>
 </section>
 
-{# Lightbox (shared by figures, poster and certificates) #}
-<div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Enlarged view">
+
+{# Lightbox #}
+<div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="ภาพขยาย">
   <div class="lightbox__backdrop" data-lightbox-close></div>
   <div class="lightbox__dialog">
-    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close">{{ icon('x') }}</button>
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="ปิด">{{ icon('x') }}</button>
     <div class="lightbox__body" data-lightbox-body></div>
     <p class="lightbox__cap" data-lightbox-cap></p>
   </div>
@@ -366,32 +316,9 @@
 
 {% endblock %}
 
-{# ================================================================
-   9. FOOTER
-   ================================================================ #}
+{# Footer removed on request; only the back-to-top button remains #}
 {% block footer %}
-<footer class="footer">
-  <div class="container footer__inner">
-    <div class="footer__brand">
-      <a class="brand brand--light" href="#top">
-        <img src="{{ url_for('static', filename='images/memomate/logo.svg') }}" alt="" width="32" height="32">
-        <span class="brand__name">{{ m.brand }}</span>
-      </a>
-      <p>AI Contraception Counselor</p>
-    </div>
-    <nav class="footer__nav" aria-label="Footer">
-      {% for item in m.nav %}<a href="#{{ item.id }}">{{ item.label }}</a>{% endfor %}
-    </nav>
-    {% if m.contact_email %}
-    <p class="footer__contact">{{ icon('mail') }} <a href="mailto:{{ m.contact_email }}">{{ m.contact_email }}</a></p>
-    {% endif %}
-  </div>
-  <div class="container footer__bottom">
-    <span>&copy; {{ m.year }} {{ m.project_label }}</span>
-    <span>For general information only. Memomate does not replace advice from a doctor or nurse.</span>
-  </div>
-</footer>
-<button class="to-top" type="button" data-to-top aria-label="Back to top" hidden>{{ icon('arrow-up') }}</button>
+<button class="to-top" type="button" data-to-top aria-label="กลับขึ้นด้านบน" hidden>{{ icon('arrow-up') }}</button>
 {% endblock %}
 
 {% block scripts %}

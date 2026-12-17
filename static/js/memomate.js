@@ -42,13 +42,17 @@
   }
 
   /* 2. Teaser chat: LINE-style sample conversation ----------------- */
+  function nextPeriodLabel() {           // ตัวอย่าง: วันนี้ + 29 วัน (รอบเฉลี่ยของชุดข้อมูล)
+    var d = new Date(); d.setDate(d.getDate() + 29);
+    try { return d.toLocaleDateString("th-TH", { day: "numeric", month: "short" }); } catch (e) { return d.getDate() + "/" + (d.getMonth() + 1); }
+  }
   var CHAT = [
-    { from: "user", text: "ลืมกินยาคุมไป 1 เม็ด ต้องทำยังไงคะ", time: "20:14" },
+    { from: "user", text: "ลืมกินยาคุม 1 วัน ต้องทำอย่างไร", time: "20:14" },
     { from: "bot", text: "สำหรับยาคุมชนิดฮอร์โมนรวม ให้กินเม็ดที่ลืมทันทีที่นึกได้ แล้วกินเม็ดถัดไปตามเวลาเดิม แม้จะต้องกิน 2 เม็ดในวันเดียวกันก็ได้ค่ะ",
-      cite: "WHO FP Handbook 2022", time: "20:14" },
-    { from: "user", text: "แล้วต้องใช้ถุงยางเพิ่มไหมคะ", time: "20:15" },
-    { from: "bot", text: "ลืม 1–2 เม็ด ไม่ต้องใช้วิธีสำรองค่ะ แต่ยาคุมป้องกันโรคติดต่อทางเพศสัมพันธ์ไม่ได้ จึงควรใช้ถุงยางอนามัยด้วย",
-      cite: "WHO FP Handbook 2022", time: "20:15" }
+      cite: "อ้างอิง: WHO Family Planning Handbook 2022", time: "20:14" },
+    { from: "user", text: "ประจำเดือนมาวันนี้ค่ะ", time: "20:16" },
+    { from: "bot", text: "บันทึกวันเริ่มรอบใหม่แล้วค่ะ รอบถัดไปคาดว่าจะมาประมาณ " + nextPeriodLabel() + " (± 3 วัน)",
+      cite: "ความเชื่อมั่น: ปานกลาง", time: "20:16" }
   ];
 
   function initChat() {
@@ -62,7 +66,7 @@
       var row = el("div", "msg msg--" + m.from);
       if (m.from === "bot") row.appendChild(avatar());
       var p = el("p", null, m.text);
-      if (m.cite) { p.appendChild(document.createElement("br")); p.appendChild(el("span", "cite", "อ้างอิง: " + m.cite)); }
+      if (m.cite) { p.appendChild(document.createElement("br")); p.appendChild(el("span", "cite", m.cite)); }
       row.appendChild(p);
       row.appendChild(el("time", null, m.time));
       return row;
