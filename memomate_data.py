@@ -1,276 +1,171 @@
 # -*- coding: utf-8 -*-
 """
-ข้อมูลเนื้อหาของหน้า Memomate – AI Contraception Counselor  (/ChatbotContraception)
+เนื้อหาของหน้า Project Memomate  (/ChatbotContraception)
+โครงสร้างแบบหน้าโครงการวิชาการ: Title → Abstract → Resources → Team → Workflow
+→ Poster → Presentation → Achievements → Footer
 
-แก้ไขข้อความ สถานะ หรือรูปภาพของหน้าเว็บได้ที่ไฟล์นี้ที่เดียว
-แล้วรีเฟรชหน้าเว็บ (เปิด Flask ด้วย debug=True จะโหลดใหม่อัตโนมัติ)
-
-หลักการสำคัญของหน้านี้
-- ห้ามใส่คะแนน/ผลการทดลองที่ยังไม่มีจริง  ให้ใช้สถานะ "Under evaluation"
-- เทคโนโลยีที่ยังไม่ได้ใช้งานจริง ให้ใช้สถานะ "In development", "Planned" หรือ "Proposed"
-- ช่องที่มี  # TODO  คือข้อมูลที่ควรตรวจสอบ/แก้เป็นข้อมูลจริง
+แก้ไขเนื้อหาทั้งหมดได้ที่ไฟล์นี้ที่เดียว
+- ช่องที่เป็น None จะแสดงเป็นสถานะ "To be added" อย่างเรียบร้อย (ไม่มีลิงก์ปลอม)
+- ช่องที่มี  # TODO  คือข้อมูลที่ควรใส่/ตรวจสอบเป็นข้อมูลจริง
+- ห้ามใส่รางวัล ผลงาน หรือผลการทดลองที่ยังไม่เกิดขึ้นจริง
 """
 
 MEMOMATE = {
     # ------------------------------------------------------------------
-    # ข้อมูลทั่วไป
+    # Title block
     # ------------------------------------------------------------------
     "brand": "Memomate",
-    "fullname": "AI Contraception Counselor",
-    "tagline": "Your Smart Companion for Reproductive Health",
-    "description": (
-        "An AI-powered conversational platform designed to provide accessible, "
-        "reliable, and evidence-based information about contraception, reproductive "
-        "health, and sexually transmitted infection prevention."
-    ),
-    "closing": "Empowering Better Reproductive Health Through AI.",
-    "contact_email": None,   # TODO ใส่อีเมลติดต่อโครงการ เช่น "memomate.project@kkumail.com"  (None = แสดงข้อความ placeholder)
+    "project_label": "Project Memomate",
+    "title": "Memomate: A Conversational AI Counselor for Contraception and STI Prevention",
+    "subtitle": "Accessible, evidence-based reproductive health information through a LINE chatbot "
+                "powered by Retrieval-Augmented Generation.",
+    "year": "2026",
+    "affiliation": "Department of Statistics, Faculty of Science, Khon Kaen University",   # TODO ตรวจสอบชื่อคณะ
 
-    # เมนูนำทาง  (id ต้องตรงกับ id ของ section ใน template)
+    # ปุ่มลิงก์ใต้ชื่อโครงการ  (url = None → แสดงเป็นป้าย "soon" แบบกดไม่ได้)
+    # section = ลิงก์ไปยังส่วนในหน้าเดียวกัน
+    "links": [
+        {"label": "Documentation", "icon": "file-text", "url": None},        # TODO ลิงก์ Google Drive เอกสารโครงการ
+        {"label": "AI Assistant", "icon": "message-square", "url": None},     # TODO ลิงก์ LINE OA หรือเว็บแอป
+        {"label": "Source code", "icon": "code-xml", "url": None},            # TODO ลิงก์ GitHub
+        {"label": "Poster", "icon": "file-image", "section": "poster"},
+        {"label": "Presentation", "icon": "circle-play", "section": "presentation"},
+    ],
+
+    # เมนูนำทาง (id ต้องตรงกับ section)
     "nav": [
-        {"id": "about", "label": "About"},
-        {"id": "features", "label": "Features"},
-        {"id": "architecture", "label": "Architecture"},
-        {"id": "knowledge", "label": "Knowledge base"},
-        {"id": "dashboard", "label": "Cycle demo"},
-        {"id": "technology", "label": "Technology"},
-        {"id": "evaluation", "label": "Evaluation"},
-        {"id": "gallery", "label": "Gallery"},
+        {"id": "abstract", "label": "Abstract"},
+        {"id": "resources", "label": "Resources"},
+        {"id": "team", "label": "Team"},
+        {"id": "workflow", "label": "Workflow"},
+        {"id": "poster", "label": "Poster"},
+        {"id": "presentation", "label": "Presentation"},
+        {"id": "achievements", "label": "Achievements"},
     ],
 
     # ------------------------------------------------------------------
-    # SECTION 2: About
+    # Abstract (มีทั้งภาษาอังกฤษและภาษาไทย สลับได้บนหน้าเว็บ)
     # ------------------------------------------------------------------
-    "about": {
-        "title": "Making Reproductive Health Knowledge Accessible",
-        "lead": (
+    "abstract": {
+        "en": [
+            "Reliable information about contraception and sexually transmitted infections (STIs) is often hard to reach "
+            "when people need it most, and many hesitate to ask a health worker about such personal topics. "
+            "Memomate is a conversational AI platform that aims to close this gap by answering questions about "
+            "contraception, reproductive health and STI prevention in plain language, at any time, inside the LINE "
+            "messaging app that people already use every day.",
+            "The system is built on Retrieval-Augmented Generation (RAG). Clinical guidelines from the World Health "
+            "Organization, the U.S. Centers for Disease Control and Prevention and Thai national guidance are extracted, "
+            "divided into passages and embedded with the multilingual BGE-M3 model in a vector database. For each "
+            "question, an AI agent retrieves the most relevant passages through semantic search, and a large language "
+            "model writes an answer grounded in those passages, with its sources cited.",
+            "Alongside the chatbot, a web application opened through LINE LIFF lets users record their menstrual cycle and "
+            "see estimates of their next period, ovulation and fertile window. This context also allows the assistant to "
+            "give more personalized information. The platform will be evaluated for answer accuracy, expert validation, "
+            "prediction error (MAE), repeatability (CV) and user experience.",
+        ],
+        "th": [
             "Memomate เป็นแพลตฟอร์มปัญญาประดิษฐ์เชิงสนทนาที่พัฒนาขึ้นเพื่อให้ความรู้และส่งเสริมการคุมกำเนิด "
-            "รวมถึงการลดความเสี่ยงจากโรคติดต่อทางเพศสัมพันธ์"
-        ),
-        "body": (
-            "โดยประยุกต์ใช้เทคโนโลยี Conversational AI และ Retrieval-Augmented Generation (RAG) "
-            "เพื่อช่วยให้ผู้ใช้สามารถเข้าถึงข้อมูลสุขภาพทางเพศที่ถูกต้องและมีแหล่งอ้างอิงที่น่าเชื่อถือ"
-        ),
-        "pillars": [
-            {"icon": "message-square", "title": "คุยผ่าน LINE", "text": "ถามได้ในแอปที่ใช้อยู่ทุกวัน ไม่ต้องติดตั้งแอปใหม่"},
-            {"icon": "book-open-text", "title": "ตอบจากแนวทางเวชปฏิบัติ", "text": "คำตอบอ้างอิงจากเอกสารของ WHO, CDC และแนวทางของประเทศไทย"},
-            {"icon": "lock", "title": "ถามได้โดยไม่ต้องเขินอาย", "text": "เรื่องที่ไม่กล้าถามใคร ถามแชตบอตได้ทุกเวลา"},
+            "รวมถึงการลดความเสี่ยงจากโรคติดต่อทางเพศสัมพันธ์ ผู้ใช้สามารถถามคำถามได้ทุกเวลาผ่านแอปพลิเคชัน LINE "
+            "ที่ใช้อยู่ในชีวิตประจำวัน โดยไม่ต้องเขินอายที่จะถามเรื่องส่วนตัว",
+            "ระบบประยุกต์ใช้เทคโนโลยี Conversational AI และ Retrieval-Augmented Generation (RAG) "
+            "โดยนำแนวทางเวชปฏิบัติขององค์การอนามัยโลก (WHO) ศูนย์ควบคุมและป้องกันโรคสหรัฐอเมริกา (CDC) "
+            "และแนวทางของประเทศไทย มาสกัดข้อความ แบ่งเป็นช่วง และแปลงเป็นเวกเตอร์ด้วยแบบจำลอง BGE-M3 "
+            "เมื่อผู้ใช้ถามคำถาม AI Agent จะค้นหาเนื้อหาที่เกี่ยวข้องด้วย Semantic Search แล้วให้แบบจำลองภาษาขนาดใหญ่ (LLM) "
+            "สร้างคำตอบจากเนื้อหาดังกล่าวพร้อมระบุแหล่งอ้างอิง เพื่อให้ผู้ใช้เข้าถึงข้อมูลสุขภาพทางเพศที่ถูกต้องและน่าเชื่อถือ",
+            "นอกจากนี้ยังมีเว็บแอปพลิเคชันผ่าน LINE LIFF สำหรับบันทึกข้อมูลประจำเดือน และแสดงการประมาณรอบเดือนถัดไป "
+            "วันตกไข่ และช่วงเจริญพันธุ์ ระบบจะได้รับการประเมินด้านความถูกต้องของคำตอบ การตรวจสอบโดยผู้เชี่ยวชาญ "
+            "ความคลาดเคลื่อนของการทำนาย (MAE) ความสม่ำเสมอของผลลัพธ์ (CV) และประสบการณ์ผู้ใช้",
         ],
     },
-
-    # ------------------------------------------------------------------
-    # SECTION 3: Objectives
-    # ------------------------------------------------------------------
-    "objectives": [
-        {"icon": "book-open-text", "title": "Contraception Education",
-         "text": "ให้ความรู้เกี่ยวกับวิธีการคุมกำเนิดที่เหมาะสม"},
-        {"icon": "shield-check", "title": "STI Prevention",
-         "text": "ส่งเสริมความรู้เกี่ยวกับการป้องกันโรคติดต่อทางเพศสัมพันธ์"},
-        {"icon": "globe", "title": "Accessible Healthcare Information",
-         "text": "เพิ่มช่องทางการเข้าถึงข้อมูลสุขภาพทางเพศ"},
-        {"icon": "bot", "title": "Intelligent AI Assistance",
-         "text": "พัฒนาระบบ AI Chatbot เพื่อให้ข้อมูลอย่างเป็นระบบและเหมาะสมกับคำถามของผู้ใช้"},
+    "keywords": [
+        "Conversational AI", "Retrieval-Augmented Generation", "Large Language Model", "BGE-M3",
+        "Contraception", "STI Prevention", "Reproductive Health", "LINE Chatbot",
+    ],
+    "highlights": [
+        {"icon": "message-circle-heart", "title": "Contraception counseling", "text": "Answers on choosing and using contraceptive methods."},
+        {"icon": "shield-plus", "title": "STI prevention", "text": "Information on sexually transmitted infections and how to prevent them."},
+        {"icon": "book-open-text", "title": "Guideline-grounded", "text": "Every answer is built from cited WHO, CDC and Thai guidelines."},
+        {"icon": "calendar-heart", "title": "Cycle tracking", "text": "Record periods and see estimated ovulation and fertile window."},
     ],
 
     # ------------------------------------------------------------------
-    # SECTION 4: Key features
+    # Resources (Main content)
     # ------------------------------------------------------------------
-    "features": [
-        {"icon": "message-circle-heart", "title": "AI Contraception Counselor", "group": "chat",
-         "text": "ระบบสนทนาเพื่อให้ข้อมูลเกี่ยวกับวิธีการคุมกำเนิด"},
-        {"icon": "shield-plus", "title": "STI Prevention", "group": "chat",
-         "text": "ให้ข้อมูลเกี่ยวกับโรคติดต่อทางเพศสัมพันธ์และการป้องกัน"},
-        {"icon": "calendar-heart", "title": "Menstrual Cycle Tracking", "group": "cycle",
-         "text": "บันทึกข้อมูลประจำเดือนและติดตามรอบเดือน"},
-        {"icon": "egg", "title": "Ovulation Prediction", "group": "cycle",
-         "text": "คำนวณวันตกไข่โดยใช้ข้อมูลรอบเดือน"},
-        {"icon": "flower-2", "title": "Fertility Window Estimation", "group": "cycle",
-         "text": "ประมาณช่วงเวลาที่มีโอกาสตั้งครรภ์"},
-        {"icon": "user-round-cog", "title": "Personalized Health Information", "group": "chat",
-         "text": "ให้ข้อมูลตามบริบทและข้อมูลที่ผู้ใช้ให้ไว้"},
+    "resources": [
+        {"icon": "file-text", "title": "Project documentation",
+         "text": "Full report covering background, system design, knowledge base and evaluation plan.",
+         "url": None, "action": "Open document"},                  # TODO
+        {"icon": "message-square", "title": "Memomate AI assistant",
+         "text": "Chat with Memomate on LINE and open the cycle-tracking web app.",
+         "url": None, "action": "Open assistant"},                 # TODO
+        {"icon": "code-xml", "title": "Source code",
+         "text": "Python backend, RAG pipeline and LIFF web application.",
+         "url": None, "action": "View on GitHub"},                 # TODO
     ],
 
     # ------------------------------------------------------------------
-    # SECTION 5: System architecture  (ลำดับตาม workflow)
+    # Team members
+    # initials ใช้แสดงแทนรูป ;  photo = "images/memomate/team/xxx.jpg" ถ้ามีรูป
     # ------------------------------------------------------------------
-    "pipeline": [
-        {"key": "user", "icon": "user", "title": "User",
-         "text": "ผู้ใช้พิมพ์คำถามเรื่องการคุมกำเนิด สุขภาพทางเพศ หรือ STI ผ่านห้องแชต LINE",
-         "tech": ["LINE app"]},
-        {"key": "line", "icon": "message-square", "title": "LINE Chatbot",
-         "text": "LINE Messaging API รับข้อความผ่าน Webhook แล้วส่งต่อไปยัง Python backend",
-         "tech": ["LINE Messaging API", "Webhook"]},
-        {"key": "agent", "icon": "bot", "title": "AI Agent",
-         "text": "ตัดสินใจว่าคำถามต้องค้นฐานความรู้ ต้องใช้ข้อมูลรอบเดือนของผู้ใช้ หรือตอบได้ทันที",
-         "tech": ["Python backend", "Agent logic"]},
-        {"key": "query", "icon": "text-search", "title": "Query Processing",
-         "text": "ทำความสะอาดและเรียบเรียงคำถามใหม่ให้เหมาะกับการค้นหา รองรับภาษาไทยและอังกฤษ",
-         "tech": ["Query rewriting"]},
-        {"key": "semantic", "icon": "scan-search", "title": "Semantic Search",
-         "text": "แปลงคำถามเป็นเวกเตอร์ด้วย BGE-M3 แล้วค้นหาข้อความที่มีความหมายใกล้เคียงที่สุด",
-         "tech": ["BGE-M3 embedding"]},
-        {"key": "vectordb", "icon": "database", "title": "Vector Database",
-         "text": "เก็บเวกเตอร์ของข้อความแต่ละช่วง (chunk) พร้อม metadata ของเอกสารต้นทาง",
-         "tech": ["Vector database"]},
-        {"key": "kb", "icon": "library", "title": "Knowledge Base",
-         "text": "ข้อความจากแนวทางเวชปฏิบัติที่คัดเลือกแล้ว ใช้เป็นหลักฐานประกอบคำตอบ",
-         "tech": ["WHO", "CDC", "Thai guidelines"]},
-        {"key": "llm", "icon": "sparkles", "title": "LLM Generation",
-         "text": "LLM สร้างคำตอบจากเนื้อหาที่ค้นได้เท่านั้น (Retrieval-Augmented Generation) พร้อมระบุแหล่งอ้างอิง",
-         "tech": ["Large Language Model", "RAG prompt"]},
-        {"key": "response", "icon": "message-square-text", "title": "AI Response",
-         "text": "ส่งคำตอบที่อ่านง่ายพร้อมแหล่งอ้างอิงกลับไปยังผู้ใช้ในห้องแชต LINE",
-         "tech": ["LINE reply message"]},
-    ],
-    # ส่วน Web Application (ข้อมูลประจำเดือน) ที่เปิดผ่าน LINE LIFF
-    "webapp_flow": [
-        {"icon": "smartphone", "title": "LINE LIFF web app", "text": "ผู้ใช้เปิดหน้าเว็บภายใน LINE"},
-        {"icon": "calendar-heart", "title": "Cycle data input", "text": "บันทึกวันเริ่มประจำเดือนแต่ละรอบ"},
-        {"icon": "server", "title": "Python backend", "text": "บันทึกข้อมูลและคำนวณรอบเดือน"},
-        {"icon": "chart-line", "title": "Prediction results", "text": "รอบถัดไป วันตกไข่ และช่วงเจริญพันธุ์"},
+    "team": [
+        {"name": "Woraphon", "role": "Developer", "initials": "W",   # TODO ชื่อ-นามสกุลเต็ม
+         "detail": "Department of Statistics, Khon Kaen University", "url": None, "url_label": None, "photo": None},
+        # TODO เพิ่มสมาชิกและอาจารย์ที่ปรึกษา เช่น
+        # {"name": "...", "role": "Project Advisor", "initials": "..", "detail": "...", "url": "https://...", "url_label": "Lab website", "photo": None},
     ],
 
     # ------------------------------------------------------------------
-    # SECTION 6: Knowledge base
+    # Workflow figures (แผนภาพวาดเป็น SVG อยู่ใน templates/partials/diagrams/)
     # ------------------------------------------------------------------
-    "kb_steps": [
-        {"icon": "graduation-cap", "title": "Academic Sources", "text": "คัดเลือกแนวทางเวชปฏิบัติที่น่าเชื่อถือ"},
-        {"icon": "file-text", "title": "PDF Documents", "text": "รวบรวมเอกสารต้นฉบับ"},
-        {"icon": "scan-text", "title": "Text Extraction / OCR", "text": "ดึงข้อความ รวมถึงหน้าที่เป็นภาพสแกน"},
-        {"icon": "scissors", "title": "Text Chunking", "text": "แบ่งข้อความเป็นช่วงสั้นที่มีความหมายครบ"},
-        {"icon": "binary", "title": "BGE-M3 Embedding", "text": "แปลงแต่ละช่วงเป็นเวกเตอร์หลายภาษา"},
-        {"icon": "database", "title": "Vector Database", "text": "จัดเก็บเวกเตอร์พร้อมที่มาของเอกสาร"},
-        {"icon": "search", "title": "Semantic Search", "text": "ค้นหาตามความหมาย ไม่ใช่แค่คำตรงกัน"},
+    "workflow": [
+        {"key": "overview", "tab": "System overview", "template": "partials/diagrams/overview.html",
+         "caption": "Figure 1. System overview. Users talk to Memomate in LINE. The Python backend routes each message "
+                    "through an AI agent, which uses the RAG pipeline for health questions and the cycle service for "
+                    "period data recorded in the LIFF web app."},
+        {"key": "rag", "tab": "RAG answer pipeline", "template": "partials/diagrams/rag.html",
+         "caption": "Figure 2. Answer generation. The question is rewritten for search, embedded with BGE-M3 and matched "
+                    "against guideline passages in the vector database. The top passages and the question are given to "
+                    "the LLM, which writes an answer that cites its sources."},
+        {"key": "kb", "tab": "Knowledge base", "template": "partials/diagrams/kb.html",
+         "caption": "Figure 3. Knowledge base construction. Guideline PDFs are converted to text (with OCR for scanned "
+                    "pages), split into passages, embedded and stored with their source and page for citation."},
+        {"key": "cycle", "tab": "Cycle tracking", "template": "partials/diagrams/cycle.html",
+         "caption": "Figure 4. Cycle tracking web app. Period start dates recorded in LINE LIFF are stored by the backend, "
+                    "which estimates the next period, ovulation day and fertile window. Estimates are not a method of "
+                    "contraception."},
     ],
     "sources": [
-        {"org": "WHO", "orgname": "World Health Organization", "year": "2022",
-         "title": "Family Planning: A Global Handbook for Providers", "short": "Family Planning Handbook",
-         "topic": "Contraception"},
-        {"org": "WHO", "orgname": "World Health Organization", "year": "2025",
-         "title": "Medical Eligibility Criteria for Contraceptive Use", "short": "Medical Eligibility Criteria",
-         "topic": "Contraception"},
-        {"org": "WHO", "orgname": "World Health Organization", "year": "2025",
-         "title": "Selected Practice Recommendations for Contraceptive Use", "short": "Selected Practice Recommendations",
-         "topic": "Contraception"},
-        {"org": "CDC", "orgname": "U.S. Centers for Disease Control and Prevention", "year": "2021",
-         "title": "Sexually Transmitted Infections Treatment Guidelines", "short": "STI Treatment Guidelines",
-         "topic": "STI"},
-        {"org": "TH", "orgname": "Thailand", "year": "2024",   # TODO ใส่ชื่อหน่วยงานผู้จัดทำ เช่น กรมควบคุมโรค
-         "title": "Thai STI Guidelines", "short": "Thai STI Guidelines",
-         "topic": "STI"},
+        {"org": "WHO", "title": "Family Planning: A Global Handbook for Providers", "year": "2022"},
+        {"org": "WHO", "title": "Medical Eligibility Criteria for Contraceptive Use", "year": "2025"},
+        {"org": "WHO", "title": "Selected Practice Recommendations for Contraceptive Use", "year": "2025"},
+        {"org": "CDC", "title": "Sexually Transmitted Infections Treatment Guidelines", "year": "2021"},
+        {"org": "Thailand", "title": "Thai STI Guidelines", "year": "2024"},   # TODO ใส่ชื่อหน่วยงานผู้จัดทำ
     ],
 
     # ------------------------------------------------------------------
-    # SECTION 7: Cycle dashboard (Demo data ไม่ใช่ข้อมูลผู้ใช้จริง)
-    # ค่าเหล่านี้ JavaScript นำไปวาดปฏิทินสาธิต
+    # Poster
     # ------------------------------------------------------------------
-    "demo_cycle": {
-        "lmp_days_ago": 12,      # วันเริ่มประจำเดือนล่าสุด = วันนี้ - 12 วัน (ให้ปฏิทินดูเป็นปัจจุบันเสมอ)
-        "cycle_length": 28,      # ความยาวรอบเดือนเฉลี่ย (วัน)
-        "period_length": 5,      # จำนวนวันที่มีประจำเดือน
-        "scenarios": [26, 28, 30, 32],
+    "poster": {
+        "url": None,          # TODO ลิงก์ไฟล์ PDF โปสเตอร์ (หรือ "pdf/memomate-poster.pdf" ใน static)
+        "image": None,        # TODO รูปตัวอย่างโปสเตอร์ใน static เช่น "images/memomate/poster.jpg"
+        "event": None,        # TODO ชื่องานที่นำเสนอ
     },
-    "dashboard_disclaimer": (
-        "Menstrual cycle and ovulation predictions are estimates and should not be used "
-        "as a reliable method of contraception."
-    ),
 
     # ------------------------------------------------------------------
-    # SECTION 8: Technology stack
-    # status:  "In use" | "In development" | "Planned" | "Proposed"
-    # TODO ปรับสถานะให้ตรงกับความคืบหน้าจริงของโครงการ
+    # Presentation video (YouTube)
     # ------------------------------------------------------------------
-    "tech_groups": [
-        {"name": "AI & Machine Learning", "icon": "brain-circuit", "items": [
-            {"name": "Large Language Model", "status": "In development"},
-            {"name": "Retrieval-Augmented Generation", "status": "In development"},
-            {"name": "BGE-M3 Embedding", "status": "In development"},
-            {"name": "Semantic Search", "status": "In development"},
-        ]},
-        {"name": "Backend", "icon": "server", "items": [
-            {"name": "Python", "status": "In development"},
-            {"name": "Flask", "status": "In development"},
-        ]},
-        {"name": "Frontend", "icon": "code-xml", "items": [
-            {"name": "HTML", "status": "In development"},
-            {"name": "CSS", "status": "In development"},
-            {"name": "JavaScript", "status": "In development"},
-        ]},
-        {"name": "Integration", "icon": "plug-zap", "items": [
-            {"name": "LINE Messaging API", "status": "In development"},
-            {"name": "LINE LIFF", "status": "Planned"},
-        ]},
-        {"name": "Database", "icon": "hard-drive", "items": [
-            {"name": "Vector Database", "status": "In development"},
-            {"name": "User Data Storage", "status": "Planned"},
-        ]},
-    ],
-
-    # ------------------------------------------------------------------
-    # SECTION 9: Development process
-    # status: None (ไม่แสดง) | "Completed" | "In progress" | "Upcoming"
-    # TODO ใส่สถานะจริงของแต่ละขั้น
-    # ------------------------------------------------------------------
-    "timeline": [
-        {"title": "Literature Review", "text": "ศึกษางานวิจัยและแนวทางเวชปฏิบัติ", "icon": "microscope", "status": None},
-        {"title": "Knowledge Base Development", "text": "รวบรวมและจัดเตรียมฐานความรู้", "icon": "library", "status": None},
-        {"title": "AI Agent Development", "text": "พัฒนา AI Agent และระบบ RAG", "icon": "bot", "status": None},
-        {"title": "Web Application Development", "text": "พัฒนาระบบบันทึกและแสดงผลข้อมูลรอบเดือน", "icon": "layout-template", "status": None},
-        {"title": "LINE Integration", "text": "เชื่อมต่อระบบผ่าน LINE", "icon": "plug-zap", "status": None},
-        {"title": "System Evaluation", "text": "ทดสอบและประเมินคุณภาพระบบ", "icon": "circle-check", "status": None},
-    ],
-
-    # ------------------------------------------------------------------
-    # SECTION 10: Evaluation framework
-    # result: None = แสดง "Under evaluation"   (ห้ามใส่ตัวเลขที่ยังไม่ได้วัดจริง)
-    # ------------------------------------------------------------------
-    "evaluation": [
-        {"key": "accuracy", "icon": "circle-check", "title": "AI Answer Accuracy", "target": "chat",
-         "what": "ความถูกต้องของคำตอบเมื่อเทียบกับเนื้อหาในแนวทางเวชปฏิบัติที่ใช้เป็นฐานความรู้",
-         "formula": None, "result": None},
-        {"key": "expert", "icon": "stethoscope", "title": "Expert Validation", "target": "chat",
-         "what": "ผู้เชี่ยวชาญด้านสุขภาพพิจารณาความถูกต้องและความเหมาะสมของคำตอบ",
-         "formula": None, "result": None},
-        {"key": "mae", "icon": "calendar-range", "title": "Menstrual Prediction Accuracy (MAE)", "target": "cycle",
-         "what": "ค่าเฉลี่ยความคลาดเคลื่อน (หน่วยเป็นวัน) ระหว่างวันที่ทำนายกับวันเริ่มประจำเดือนจริง",
-         "formula": "MAE = (1/n) Σ |ŷᵢ − yᵢ|", "result": None},
-        {"key": "cv", "icon": "repeat-2", "title": "Repeatability (CV)", "target": "chat",
-         "what": "ความสม่ำเสมอของผลลัพธ์เมื่อถามคำถามเดิมซ้ำหลายครั้ง วัดด้วยสัมประสิทธิ์การแปรผัน",
-         "formula": "CV = (s / x̄) × 100%", "result": None},
-        {"key": "ux", "icon": "smile", "title": "User Experience Evaluation", "target": "both",
-         "what": "ความพึงพอใจและความง่ายในการใช้งานจากกลุ่มผู้ใช้เป้าหมาย",
-         "formula": None, "result": None},
-    ],
-
-    # ------------------------------------------------------------------
-    # SECTION 11: Gallery
-    # วิธีเปลี่ยนรูป: วางไฟล์ภาพจริงใน static/images/memomate/gallery/
-    # แล้วแก้ชื่อไฟล์ในช่อง "image" (เช่น "line-chatbot.png")  และตั้ง "placeholder": False
-    # ------------------------------------------------------------------
-    "gallery": [
-        {"image": "line-chatbot.svg", "title": "LINE Chatbot Interface",
-         "caption": "หน้าแชต Memomate ใน LINE", "placeholder": True},
-        {"image": "conversation.svg", "title": "Chatbot Conversation",
-         "caption": "ตัวอย่างบทสนทนาพร้อมแหล่งอ้างอิง", "placeholder": True},
-        {"image": "dashboard.svg", "title": "Menstrual Cycle Dashboard",
-         "caption": "หน้าบันทึกและติดตามรอบเดือนผ่าน LINE LIFF", "placeholder": True},
-        {"image": "architecture.svg", "title": "System Architecture",
-         "caption": "ภาพรวมสถาปัตยกรรมระบบ RAG", "placeholder": True},
-        {"image": "knowledge-base.svg", "title": "Knowledge Base Workflow",
-         "caption": "ขั้นตอนการสร้างฐานความรู้", "placeholder": True},
-    ],
-
-    # ------------------------------------------------------------------
-    # SECTION 12: Developer (เฉพาะบริบทโครงการ ไม่ใช่ CV)
-    # ------------------------------------------------------------------
-    "developer": {
-        "name": "Woraphon",   # TODO ใส่ชื่อ-นามสกุลเต็ม หรือเปลี่ยนเป็น None ถ้าไม่ต้องการแสดงชื่อ
-        "affiliation": "Department of Statistics, Khon Kaen University",
-        "facts": [
-            {"label": "Project", "value": "Memomate", "icon": "heart-handshake"},
-            {"label": "Research area", "value": "Conversational AI", "icon": "message-square-text"},
-            {"label": "Application area", "value": "Reproductive Health", "icon": "stethoscope"},
-            {"label": "Development focus", "value": "AI, RAG, Data Science", "icon": "brain-circuit"},
-        ],
+    "video": {
+        "youtube_id": None,   # TODO ใส่ ID วิดีโอ เช่น ลิงก์ https://youtu.be/abc123XYZ → "abc123XYZ"
+        "caption": None,      # TODO คำอธิบายวิดีโอ
     },
+
+    # ------------------------------------------------------------------
+    # Activities & Achievements  (ใส่เฉพาะผลงานที่เกิดขึ้นจริง)
+    # image = รูปเกียรติบัตรใน static ; url = ลิงก์ไฟล์เต็ม (ถ้ามี)
+    # ------------------------------------------------------------------
+    "achievements": [
+        # {"title": "...", "event": "...", "year": "2026", "image": "images/memomate/awards/xxx.jpg", "url": None},
+    ],
+
+    "contact_email": None,    # TODO
 }
