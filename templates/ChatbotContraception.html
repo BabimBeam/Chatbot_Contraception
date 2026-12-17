@@ -1,0 +1,630 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon, status_badge %}
+{% set m = memomate %}
+
+{% block title %}{{ m.brand }} – {{ m.fullname }}{% endblock %}
+{% block description %}{{ m.description }}{% endblock %}
+{% block favicon %}<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/memomate/logo.svg') }}">{% endblock %}
+{% block body_class %}mm{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/memomate.css') }}">
+{% endblock %}
+
+{# ================================================================
+   HEADER / NAVIGATION
+   ================================================================ #}
+{% block header %}
+<header class="nav" id="top" data-nav>
+  <div class="nav__inner container">
+    <a class="brand" href="#hero" aria-label="{{ m.brand }} home">
+      <img src="{{ url_for('static', filename='images/memomate/logo.svg') }}" alt="" width="34" height="34">
+      <span class="brand__name">{{ m.brand }}</span>
+    </a>
+
+    <nav class="nav__menu" id="nav-menu" aria-label="Sections">
+      <ul>
+        {% for item in m.nav %}
+        <li><a href="#{{ item.id }}" data-nav-link>{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <a class="btn btn--primary btn--sm nav__cta" href="#dashboard">Try the cycle demo</a>
+
+    <button class="nav__toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle>
+      <span class="sr-only">Open menu</span>
+      {{ icon('menu', 'nav__toggle-open') }}
+      {{ icon('x', 'nav__toggle-close') }}
+    </button>
+  </div>
+</header>
+{% endblock %}
+
+{% block content %}
+
+{# ================================================================
+   SECTION 1: HERO
+   ================================================================ #}
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="hero__kicker">
+        <img src="{{ url_for('static', filename='images/memomate/logo.svg') }}" alt="" width="22" height="22">
+        {{ m.brand }} <span>{{ m.fullname }}</span>
+      </p>
+      <h1 class="hero__title" id="hero-title">{{ m.tagline }}</h1>
+      <p class="hero__lead">{{ m.description }}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="#about">Explore Project</a>
+        <a class="btn btn--ghost btn--lg" href="#features">Discover Features</a>
+      </div>
+      <ul class="hero__facts" aria-label="Project highlights">
+        <li>{{ icon('message-square') }} Chat through LINE</li>
+        <li>{{ icon('library') }} {{ m.sources|length }} guideline sources</li>
+        <li>{{ icon('workflow') }} Retrieval-Augmented Generation</li>
+      </ul>
+    </div>
+
+    <div class="hero__visual">
+      <!-- ภาพจำลองหน้าจอแชตแบบ LINE (ตัวอย่างบทสนทนา ไม่ใช่ข้อมูลผู้ใช้จริง) -->
+      <figure class="phone" aria-label="Example conversation with the Memomate chatbot">
+        <div class="phone__notch" aria-hidden="true"></div>
+        <div class="phone__screen">
+          <div class="chat__head">
+            <span class="chat__back" aria-hidden="true">{{ icon('chevron-left') }}</span>
+            <img class="chat__avatar" src="{{ url_for('static', filename='images/memomate/logo.svg') }}" alt="" width="30" height="30">
+            <div>
+              <strong>{{ m.brand }}</strong>
+              <small>AI Contraception Counselor</small>
+            </div>
+          </div>
+          <div class="chat__body" data-chat aria-live="polite">
+            <!-- ข้อความถูกเติมด้วย JavaScript (memomate.js) ; ถ้าปิด JS จะเห็นข้อความด้านล่าง -->
+            <noscript>
+              <div class="msg msg--user"><p>ลืมกินยาคุมไป 1 เม็ด ต้องทำยังไงคะ</p></div>
+              <div class="msg msg--bot"><p>ให้กินเม็ดที่ลืมทันทีที่นึกได้ แล้วกินเม็ดต่อไปตามเวลาเดิมค่ะ</p></div>
+            </noscript>
+          </div>
+          <div class="chat__chips" aria-hidden="true">
+            <span>วิธีคุมกำเนิด</span><span>ติดตามรอบเดือน</span><span>ป้องกัน STI</span>
+          </div>
+          <div class="chat__input" aria-hidden="true">
+            <span>Aa</span>
+            {{ icon('send') }}
+          </div>
+        </div>
+        <figcaption class="sr-only">Sample conversation: a user asks what to do after missing one contraceptive pill, and Memomate answers with a cited source.</figcaption>
+      </figure>
+
+      <div class="float float--source" aria-hidden="true">
+        <span class="float__icon">{{ icon('book-open-text') }}</span>
+        <span><small>Answer grounded in</small>WHO Family Planning Handbook 2022</span>
+      </div>
+      <div class="float float--cycle" aria-hidden="true">
+        <span class="float__icon float__icon--pink">{{ icon('calendar-heart') }}</span>
+        <span><small>Cycle tracker (demo)</small>Next period in 16 days</span>
+      </div>
+      <div class="float float--rag" aria-hidden="true">
+        <span class="float__dot"></span> Searching knowledge base
+      </div>
+
+      <button class="hero__replay" type="button" data-chat-replay>
+        {{ icon('rotate-ccw') }} Replay conversation
+      </button>
+    </div>
+  </div>
+</section>
+
+{# ================================================================
+   SECTION 2: ABOUT MEMOMATE
+   ================================================================ #}
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="container about__grid">
+    <div class="about__text reveal">
+      <p class="kicker">About Memomate</p>
+      <h2 class="h2" id="about-title">{{ m.about.title }}</h2>
+      <p class="about__lead">{{ m.about.lead }}</p>
+      <p class="about__body">{{ m.about.body }}</p>
+    </div>
+
+    <!-- ภาพประกอบ: เอกสารอ้างอิง -> คำตอบที่มีแหล่งที่มา -->
+    <figure class="about__art reveal" aria-hidden="true">
+      <div class="doc doc--1"><b>WHO</b><span></span><span></span><span class="short"></span></div>
+      <div class="doc doc--2"><b>CDC</b><span></span><span></span><span class="short"></span></div>
+      <div class="doc doc--3"><b>TH</b><span></span><span class="short"></span></div>
+      <div class="about__beam"></div>
+      <div class="about__answer">
+        <div class="about__answer-head">
+          <img src="{{ url_for('static', filename='images/memomate/logo.svg') }}" alt="" width="24" height="24">
+          <strong>{{ m.brand }}</strong>
+        </div>
+        <p>ถุงยางอนามัยเป็นวิธีเดียวที่ช่วยป้องกันได้ทั้งการตั้งครรภ์และโรคติดต่อทางเพศสัมพันธ์</p>
+        <span class="cite">{{ icon('book-open-text') }} WHO Family Planning Handbook, 2022</span>
+      </div>
+    </figure>
+
+    <ul class="pillars">
+      {% for p in m.about.pillars %}
+      <li class="pillar reveal">
+        <span class="pillar__icon">{{ icon(p.icon) }}</span>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.text }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ================================================================
+   SECTION 3: PROJECT OBJECTIVES
+   ================================================================ #}
+<section class="section objectives" id="objectives" aria-labelledby="objectives-title">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="kicker">Project objectives</p>
+      <h2 class="h2" id="objectives-title">What Memomate sets out to do</h2>
+    </header>
+    <ul class="obj-grid">
+      {% for o in m.objectives %}
+      <li class="obj reveal">
+        <span class="obj__icon">{{ icon(o.icon) }}</span>
+        <h3>{{ o.title }}</h3>
+        <p>{{ o.text }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ================================================================
+   SECTION 4: KEY FEATURES
+   ================================================================ #}
+<section class="section features" id="features" aria-labelledby="features-title">
+  <div class="container">
+    <header class="section__head section__head--split reveal">
+      <div>
+        <p class="kicker">Key features</p>
+        <h2 class="h2" id="features-title">Designed to Empower Better Health Decisions</h2>
+      </div>
+      <p class="section__note">Two parts work together: a chatbot that answers from trusted guidelines, and a cycle tracker that turns your own dates into estimates.</p>
+    </header>
+    <ul class="feat-grid">
+      {% for f in m.features %}
+      <li class="feat feat--{{ f.group }} reveal">
+        <span class="feat__icon">{{ icon(f.icon) }}</span>
+        <span class="feat__group">{{ 'AI chatbot' if f.group == 'chat' else 'Cycle tracker' }}</span>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ================================================================
+   SECTION 5: SYSTEM ARCHITECTURE (interactive)
+   ================================================================ #}
+<section class="section arch" id="architecture" aria-labelledby="arch-title">
+  <div class="container">
+    <header class="section__head section__head--split reveal">
+      <div>
+        <p class="kicker">System architecture</p>
+        <h2 class="h2" id="arch-title">Powered by Retrieval-Augmented Generation</h2>
+      </div>
+      <p class="section__note">Select any step to see what it does, or play the flow to follow one question from the user to the answer.</p>
+    </header>
+
+    <div class="arch__layout reveal">
+      <div class="arch__diagram">
+        <div class="arch__toolbar">
+          <span class="arch__label">{{ icon('message-square') }} Chat pipeline</span>
+          <button class="btn btn--soft btn--sm" type="button" data-arch-play>
+            {{ icon('play') }} <span data-arch-play-label>Play the flow</span>
+          </button>
+        </div>
+        <ol class="pipe" data-arch>
+          {% for s in m.pipeline %}
+          <li class="pipe__item pipe__item--{{ loop.index }}">
+            <button class="node{% if loop.first %} is-active{% endif %}" type="button"
+                    data-arch-node="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+              <span class="node__num">{{ '%02d'|format(loop.index) }}</span>
+              <span class="node__icon">{{ icon(s.icon) }}</span>
+              <span class="node__title">{{ s.title }}</span>
+            </button>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+
+      <aside class="arch__panel" aria-live="polite">
+        {% for s in m.pipeline %}
+        <div class="arch__detail{% if loop.first %} is-active{% endif %}" data-arch-detail="{{ loop.index0 }}" {% if not loop.first %}hidden{% endif %}>
+          <span class="arch__detail-icon">{{ icon(s.icon) }}</span>
+          <p class="arch__step">Step {{ loop.index }} of {{ m.pipeline|length }}</p>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+          <ul class="tags">
+            {% for t in s.tech %}<li>{{ t }}</li>{% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+        <div class="arch__nav">
+          <button class="icon-btn" type="button" data-arch-prev aria-label="Previous step">{{ icon('chevron-left') }}</button>
+          <button class="icon-btn" type="button" data-arch-next aria-label="Next step">{{ icon('chevron-right') }}</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Web application lane: ข้อมูลประจำเดือนผ่าน LINE LIFF -->
+    <div class="lane reveal">
+      <div class="lane__head">
+        <span class="arch__label">{{ icon('calendar-heart') }} Cycle tracking web app</span>
+        <p>Users record their period dates in a web page that opens inside LINE. The results also give the AI agent context for personalized answers.</p>
+      </div>
+      <ol class="lane__flow">
+        {% for w in m.webapp_flow %}
+        <li class="lane__step">
+          <span class="lane__icon">{{ icon(w.icon) }}</span>
+          <strong>{{ w.title }}</strong>
+          <small>{{ w.text }}</small>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+
+    <ul class="stack-strip reveal" aria-label="Components">
+      <li>LINE Messaging API</li><li>LINE LIFF</li><li>Python backend</li><li>Large Language Model</li>
+      <li>RAG</li><li>BGE-M3 embedding</li><li>Vector database</li><li>Knowledge base</li>
+    </ul>
+  </div>
+</section>
+
+{# ================================================================
+   SECTION 6: KNOWLEDGE BASE
+   ================================================================ #}
+<section class="section kb" id="knowledge" aria-labelledby="kb-title">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="kicker">Knowledge base</p>
+      <h2 class="h2" id="kb-title">Evidence-Based Knowledge, Trusted Information</h2>
+      <p class="section__note">Every answer is built from passages retrieved out of published clinical guidelines. This is how those documents become searchable.</p>
+    </header>
+
+    <ol class="kb-flow reveal">
+      {% for k in m.kb_steps %}
+      <li class="kb-step">
+        <span class="kb-step__num">{{ loop.index }}</span>
+        <span class="kb-step__icon">{{ icon(k.icon) }}</span>
+        <strong>{{ k.title }}</strong>
+        <small>{{ k.text }}</small>
+      </li>
+      {% endfor %}
+    </ol>
+
+    <h3 class="h3 kb__sources-title reveal">Guideline sources</h3>
+    <ul class="sources">
+      {% for s in m.sources %}
+      <li class="source source--{{ s.org|lower }} reveal">
+        <div class="source__top">
+          <span class="source__org">{{ s.org }}</span>
+          <span class="source__year">{{ s.year }}</span>
+        </div>
+        <h4>{{ s.title }}</h4>
+        <p>{{ s.orgname }}</p>
+        <span class="source__topic">{{ s.topic }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ================================================================
+   SECTION 7: MENSTRUAL CYCLE DASHBOARD (Demo data)
+   ================================================================ #}
+<section class="section dash" id="dashboard" aria-labelledby="dash-title">
+  <div class="container">
+    <header class="section__head section__head--split reveal">
+      <div>
+        <p class="kicker">Cycle tracker demo</p>
+        <h2 class="h2" id="dash-title">Understand Your Cycle, Understand Your Body</h2>
+      </div>
+      <p class="section__note">A preview of the tracker's layout, filled with made-up demo data. Change the cycle length or tap a day to see how the view responds.</p>
+    </header>
+
+    <div class="dash__card reveal" data-dash
+         data-lmp-days-ago="{{ m.demo_cycle.lmp_days_ago }}"
+         data-cycle="{{ m.demo_cycle.cycle_length }}"
+         data-period="{{ m.demo_cycle.period_length }}">
+
+      <div class="dash__bar">
+        <span class="demo-badge">{{ icon('info') }} Demo data, not a real calculation</span>
+        <div class="seg" role="group" aria-label="Demo cycle length">
+          <span class="seg__label">Cycle length (days)</span>
+          {% for d in m.demo_cycle.scenarios %}
+          <button type="button" class="seg__btn{% if d == m.demo_cycle.cycle_length %} is-active{% endif %}"
+                  data-cycle-option="{{ d }}" aria-pressed="{{ 'true' if d == m.demo_cycle.cycle_length else 'false' }}" aria-label="{{ d }} days">{{ d }}</button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="dash__grid">
+        <div class="cal">
+          <div class="cal__head">
+            <button class="icon-btn" type="button" data-cal-prev aria-label="Previous month">{{ icon('chevron-left') }}</button>
+            <h3 class="cal__month" data-cal-month aria-live="polite">Month</h3>
+            <button class="icon-btn" type="button" data-cal-next aria-label="Next month">{{ icon('chevron-right') }}</button>
+          </div>
+          <div class="cal__dow" aria-hidden="true">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="cal__days" data-cal-days role="grid" aria-label="Demo menstrual calendar"></div>
+          <ul class="legend" aria-label="Calendar legend">
+            <li><i class="lg lg--period"></i>Period</li>
+            <li><i class="lg lg--predicted"></i>Predicted period</li>
+            <li><i class="lg lg--fertile"></i>Fertile window</li>
+            <li><i class="lg lg--risk"></i>Highest pregnancy risk</li>
+            <li><i class="lg lg--ovulation"></i>Estimated ovulation</li>
+            <li><i class="lg lg--today"></i>Today</li>
+          </ul>
+          <p class="cal__info" data-cal-info aria-live="polite">Tap a day to see what it means.</p>
+        </div>
+
+        <dl class="stats">
+          <div class="stat">
+            <dt>{{ icon('droplet') }} Last menstrual period</dt>
+            <dd data-stat="lmp">–</dd>
+          </div>
+          <div class="stat">
+            <dt>{{ icon('repeat-2') }} Average cycle length</dt>
+            <dd data-stat="cycle">–</dd>
+          </div>
+          <div class="stat stat--accent">
+            <dt>{{ icon('calendar') }} Predicted next period</dt>
+            <dd data-stat="next">–</dd>
+            <small data-stat="next-in"></small>
+          </div>
+          <div class="stat">
+            <dt>{{ icon('egg') }} Estimated ovulation</dt>
+            <dd data-stat="ovulation">–</dd>
+          </div>
+          <div class="stat">
+            <dt>{{ icon('flower-2') }} Fertile window</dt>
+            <dd data-stat="fertile">–</dd>
+          </div>
+          <div class="stat stat--wide">
+            <dt>{{ icon('shield-plus') }} Pregnancy risk window</dt>
+            <dd data-stat="risk">–</dd>
+          </div>
+        </dl>
+      </div>
+
+      <p class="disclaimer" role="note">
+        {{ icon('info') }}
+        <span><strong>Disclaimer.</strong> {{ m.dashboard_disclaimer }}
+        Demo estimates use the calendar method (ovulation about 14 days before the next period).</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+{# ================================================================
+   SECTION 8: TECHNOLOGY STACK
+   ================================================================ #}
+<section class="section tech" id="technology" aria-labelledby="tech-title">
+  <div class="container">
+    <header class="section__head section__head--split reveal">
+      <div>
+        <p class="kicker">Technology stack</p>
+        <h2 class="h2" id="tech-title">Technology Behind Memomate</h2>
+      </div>
+      <p class="section__note">Each component is labelled with its current status in the project.</p>
+    </header>
+    <div class="tech-grid">
+      {% for g in m.tech_groups %}
+      <article class="tech-card tech-card--{{ loop.index }} reveal">
+        <header>
+          <span class="tech-card__icon">{{ icon(g.icon) }}</span>
+          <h3>{{ g.name }}</h3>
+        </header>
+        <ul>
+          {% for t in g['items'] %}
+          <li><span>{{ t.name }}</span>{{ status_badge(t.status) }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ================================================================
+   SECTION 9: DEVELOPMENT PROCESS
+   ================================================================ #}
+<section class="section process" id="process" aria-labelledby="process-title">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="kicker">Development process</p>
+      <h2 class="h2" id="process-title">From Research to Intelligent Healthcare</h2>
+    </header>
+    <ol class="timeline">
+      {% for t in m.timeline %}
+      <li class="tl reveal">
+        <span class="tl__num">{{ '%02d'|format(loop.index) }}</span>
+        <h3>{{ t.title }}</h3>
+        <p>{{ t.text }}</p>
+        {% if t.status %}{{ status_badge(t.status) }}{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{# ================================================================
+   SECTION 10: EVALUATION FRAMEWORK
+   ================================================================ #}
+<section class="section eval" id="evaluation" aria-labelledby="eval-title">
+  <div class="container">
+    <header class="section__head section__head--split reveal">
+      <div>
+        <p class="kicker">Evaluation framework</p>
+        <h2 class="h2" id="eval-title">Ensuring Accuracy, Reliability and Quality</h2>
+      </div>
+      <p class="section__note">How each part of Memomate will be measured. Results will be added here once testing is complete.</p>
+    </header>
+
+    <!-- Evaluation diagram: ส่วนประกอบของระบบ -> ตัวชี้วัด (คลิกเพื่อกรอง) -->
+    <div class="eval-map reveal" role="group" aria-label="Filter metrics by system component">
+      <button type="button" class="eval-map__node is-active" data-eval-filter="all" aria-pressed="true">
+        {{ icon('layers') }}<strong>All metrics</strong><small>{{ m.evaluation|length }} metrics</small>
+      </button>
+      <button type="button" class="eval-map__node" data-eval-filter="chat" aria-pressed="false">
+        {{ icon('bot') }}<strong>AI chatbot</strong><small>Answer quality</small>
+      </button>
+      <button type="button" class="eval-map__node" data-eval-filter="cycle" aria-pressed="false">
+        {{ icon('calendar-heart') }}<strong>Cycle prediction</strong><small>Prediction error</small>
+      </button>
+      <button type="button" class="eval-map__node" data-eval-filter="both" aria-pressed="false">
+        {{ icon('user-check') }}<strong>Whole system</strong><small>User experience</small>
+      </button>
+    </div>
+
+    <ul class="metrics">
+      {% for e in m.evaluation %}
+      <li class="metric reveal" data-eval-target="{{ e.target }}">
+        <div class="metric__top">
+          <span class="metric__icon">{{ icon(e.icon) }}</span>
+          {% if e.result %}<span class="metric__result">{{ e.result }}</span>{% else %}{{ status_badge('Under evaluation') }}{% endif %}
+        </div>
+        <h3>{{ e.title }}</h3>
+        <p>{{ e.what }}</p>
+        {% if e.formula %}<code class="metric__formula">{{ e.formula }}</code>{% endif %}
+        <span class="metric__target">{{ {'chat': 'AI chatbot', 'cycle': 'Cycle prediction', 'both': 'Whole system'}[e.target] }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ================================================================
+   SECTION 11: PROJECT GALLERY (+ lightbox)
+   ================================================================ #}
+<section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+  <div class="container">
+    <header class="section__head section__head--split reveal">
+      <div>
+        <p class="kicker">Project gallery</p>
+        <h2 class="h2" id="gallery-title">Explore the Memomate Experience</h2>
+      </div>
+      <p class="section__note">Select an image to view it larger.</p>
+    </header>
+    <ul class="gal-grid">
+      {% for g in m.gallery %}
+      <li class="gal reveal">
+        <button type="button" class="gal__btn" data-lightbox-index="{{ loop.index0 }}"
+                data-src="{{ url_for('static', filename='images/memomate/gallery/' ~ g.image) }}"
+                data-title="{{ g.title }}" data-caption="{{ g.caption }}">
+          <img src="{{ url_for('static', filename='images/memomate/gallery/' ~ g.image) }}" alt="{{ g.title }}" loading="lazy">
+          <span class="gal__zoom" aria-hidden="true">{{ icon('zoom-in') }}</span>
+          {% if g.placeholder %}<span class="gal__ph">Placeholder</span>{% endif %}
+        </button>
+        <div class="gal__text">
+          <h3>{{ g.title }}</h3>
+          <p>{{ g.caption }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <div class="lightbox__dialog">
+      <button class="lightbox__close icon-btn" type="button" data-lightbox-close aria-label="Close">{{ icon('x') }}</button>
+      <button class="lightbox__arrow lightbox__arrow--prev icon-btn" type="button" data-lightbox-prev aria-label="Previous image">{{ icon('chevron-left') }}</button>
+      <img class="lightbox__img" src="" alt="" data-lightbox-img>
+      <button class="lightbox__arrow lightbox__arrow--next icon-btn" type="button" data-lightbox-next aria-label="Next image">{{ icon('chevron-right') }}</button>
+      <div class="lightbox__cap">
+        <h3 id="lightbox-title" data-lightbox-title></h3>
+        <p data-lightbox-caption></p>
+        <span data-lightbox-count></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ================================================================
+   SECTION 12: ABOUT THE PROJECT DEVELOPER
+   ================================================================ #}
+<section class="section dev" id="developer" aria-labelledby="dev-title">
+  <div class="container">
+    <div class="dev__card reveal">
+      <div class="dev__intro">
+        <p class="kicker">About the project developer</p>
+        <h2 class="h2" id="dev-title">{% if m.developer.name %}Developed by {{ m.developer.name }}{% else %}Project developer{% endif %}</h2>
+        <p>{{ m.developer.affiliation }}</p>
+      </div>
+      <dl class="dev__facts">
+        {% for f in m.developer.facts %}
+        <div class="dev__fact">
+          <span class="dev__icon">{{ icon(f.icon) }}</span>
+          <dt>{{ f.label }}</dt>
+          <dd>{{ f.value }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{# ================================================================
+   SECTION 13: FOOTER
+   ================================================================ #}
+{% block footer %}
+<footer class="footer">
+  <div class="container">
+    <p class="footer__closing">{{ m.closing }}</p>
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--light" href="#hero">
+          <img src="{{ url_for('static', filename='images/memomate/logo.svg') }}" alt="" width="34" height="34">
+          <span class="brand__name">{{ m.brand }}</span>
+        </a>
+        <p>{{ m.fullname }}</p>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#about">Project overview</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#technology">Technology</a></li>
+          <li><a href="#evaluation">Evaluation</a></li>
+        </ul>
+      </nav>
+      <div class="footer__contact">
+        <h3>Contact</h3>
+        {% if m.contact_email %}
+        <a href="mailto:{{ m.contact_email }}">{{ icon('mail') }} {{ m.contact_email }}</a>
+        {% else %}
+        <p class="footer__placeholder">{{ icon('mail') }} Project contact details will be added here.</p>
+        {% endif %}
+        <p class="footer__note">For general information only. Memomate does not replace advice from a doctor or nurse.</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 {{ m.brand }} research project</span>
+      <span>{{ m.developer.affiliation }}</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" type="button" data-to-top aria-label="Back to top" hidden>{{ icon('arrow-up') }}</button>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/memomate.js') }}" defer></script>
+{% endblock %}

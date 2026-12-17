@@ -1,0 +1,15 @@
+{# ---------------------------------------------------------------
+   Reusable Jinja macros
+   ใช้:  {% from "partials/macros.html" import icon, status_badge %}
+   --------------------------------------------------------------- #}
+
+{# ไอคอนจาก Lucide (เก็บเป็น sprite ที่ static/images/memomate/icons.svg ไม่ต้องพึ่ง CDN) #}
+{% macro icon(name, cls="") -%}
+<svg class="ic {{ cls }}" aria-hidden="true" focusable="false"><use href="{{ url_for('static', filename='images/memomate/icons.svg') }}#i-{{ name }}"></use></svg>
+{%- endmacro %}
+
+{# ป้ายสถานะ เช่น In development / Planned / Under evaluation #}
+{% macro status_badge(text) -%}
+{%- set key = text|lower|replace(' ', '-') -%}
+<span class="badge badge--{{ key }}">{{ text }}</span>
+{%- endmacro %}

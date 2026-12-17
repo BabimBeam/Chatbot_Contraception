@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{% block lang %}th{% endblock %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}myfirstflask{% endblock %}</title>
+  <meta name="description" content="{% block description %}{% endblock %}">
+  {% block favicon %}{% endblock %}
+  <script>document.documentElement.classList.add("js");</script>
+
+  <!-- Google Fonts: Prompt (หัวข้อ + ภาษาไทย) และ Inter (เนื้อความภาษาอังกฤษ) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared base styles (tokens, reset, buttons) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  {% block header %}{% endblock %}
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}{% endblock %}
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>
