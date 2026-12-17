@@ -117,7 +117,7 @@ MEMOMATE = {
     # ------------------------------------------------------------------
     # Team
     # รูปภาพ: วางไฟล์รูปสี่เหลี่ยมจัตุรัส (เช่น 400x400 px) ไว้ที่ static/images/memomate/team/
-    # ชื่อไฟล์ woraphon.jpg, chayda.jpg, thanapong.jpg  (ถ้ายังไม่มีไฟล์ จะแสดงรูป placeholder ให้อัตโนมัติ)
+    # ชื่อไฟล์ woraphon.jpg, chayda.  jpg, thanapong.jpg  (ถ้ายังไม่มีไฟล์ จะแสดงรูป placeholder ให้อัตโนมัติ)
     # ------------------------------------------------------------------
     "team": [
         {"name": "วรพล พลตรี", "name_en": "Woraphon Pontri", "role": "ผู้วิจัย", "initials": "ว", "photo": "images/memomate/team/woraphon.jpg"},
