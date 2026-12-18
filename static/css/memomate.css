@@ -678,6 +678,3 @@ a.resource:hover .resource__icon { transform: translateY(-3px) rotate(-6deg); }
 .member__cv .member__photo { display: block; margin-bottom: 0; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
 .member__cv:hover .member__photo, .member__cv:focus-visible .member__photo { transform: scale(1.04); box-shadow: 0 0 0 6px var(--lilac-100), var(--shadow-lg); }
 .member__cv:focus-visible { outline: 3px solid var(--primary-700); outline-offset: 6px; }
-.member__cv-tag { position: absolute; left: 50%; bottom: -6px; translate: -50% 0; display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .75rem; border-radius: var(--r-pill); font-size: .8rem; font-weight: 600; color: #fff; background: var(--primary-700); box-shadow: var(--shadow-sm); white-space: nowrap; transition: transform .3s var(--ease); }
-.member__cv-tag .ic { width: 14px; height: 14px; }
-.member__cv:hover .member__cv-tag { transform: translateY(-2px); }

@@ -296,7 +296,7 @@
         <img class="member__photo" src="{{ url_for('static', filename=t.photo) if t.photo else placeholder }}"
              alt="{{ '' if t.cv else 'รูปของ ' ~ t.name }}" width="120" height="120" loading="lazy"
              onerror="this.onerror=null;this.src='{{ placeholder }}';this.classList.add('is-placeholder')">
-        {% if t.cv %}<span class="member__cv-tag" aria-hidden="true">{{ icon('file-text') }} CV</span></a>{% endif %}
+        {% if t.cv %}</a>{% endif %}
         <h3>{{ t.name }}</h3>
         <p class="member__en" lang="en">{{ t.name_en }}</p>
         <span class="member__role">{{ t.role }}</span>
