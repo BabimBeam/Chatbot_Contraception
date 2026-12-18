@@ -25,7 +25,7 @@ MEMOMATE = {
         {"id": "abstract", "label": "About"},
         {"id": "features", "label": "Features"},
         {"id": "workflow", "label": "Workflow"},
-        {"id": "resources", "label": "Report"},
+        {"id": "resources", "label": "Content"},
         {"id": "poster", "label": "Poster"},
         {"id": "team", "label": "Members"},
     ],
