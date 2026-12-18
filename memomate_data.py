@@ -118,13 +118,18 @@ MEMOMATE = {
     # Team
     # รูปภาพ: วางไฟล์รูปสี่เหลี่ยมจัตุรัส (เช่น 400x400 px) ไว้ที่ static/images/memomate/team/
     # ชื่อไฟล์ woraphon.jpg, chayda.  jpg, thanapong.jpg  (ถ้ายังไม่มีไฟล์ จะแสดงรูป placeholder ให้อัตโนมัติ)
+    # CV: ใส่ลิงก์ในช่อง "cv" (เช่น "https://drive.google.com/...") แล้วกดที่รูปจะเปิด CV ในแท็บใหม่
+    #     ถ้าเป็น None รูปจะกดไม่ได้
     # ------------------------------------------------------------------
     "team": [
-        {"name": "วรพล พลตรี", "name_en": "Woraphon Pontri", "role": "ผู้วิจัย", "initials": "ว", "photo": "images/memomate/team/woraphon.jpg"},
-        {"name": "ชญาดา ภาษาเวทย์", "name_en": "Chayda Pasawet", "role": "ผู้วิจัย", "initials": "ช", "photo": "images/memomate/team/chayda.jpg"},
+        {"name": "วรพล พลตรี", "name_en": "Woraphon Pontri", "role": "ผู้วิจัย", "initials": "ว", "photo": "images/memomate/team/woraphon.jpg",
+         "cv": "https://github.com/woraphonp-038-5"},   # ← ใส่ลิงก์ CV ตรงนี้
+        {"name": "ชญาดา ภาษาเวทย์", "name_en": "Chayda Pasawet", "role": "ผู้วิจัย", "initials": "ช", "photo": "images/memomate/team/chayda.jpg",
+         "cv": "https://github.com/BabimBeam"},   # ← ใส่ลิงก์ CV ตรงนี้
     ],
     "advisors": [
-        {"name": "รศ.ดร.ธนพงศ์ อินทระ", "name_en": "Assoc. Prof. Dr. Thanapong Intharah", "role": "อาจารย์ที่ปรึกษาหลัก", "initials": "ธ", "photo": "images/memomate/team/thanapong.jpg"},
+        {"name": "รศ.ดร.ธนพงศ์ อินทระ", "name_en": "Assoc. Prof. Dr. Thanapong Intharah", "role": "อาจารย์ที่ปรึกษาหลัก", "initials": "ธ", "photo": "images/memomate/team/thanapong.jpg",
+         "cv": "https://vi-lab-th.github.io/"},   # ← ใส่ลิงก์ CV ตรงนี้
         # TODO เพิ่มอาจารย์ที่ปรึกษาร่วม (แพทย์เฉพาะทางสูติศาสตร์และนรีเวชวิทยา) ถ้าต้องการแสดงชื่อ
     ],
 

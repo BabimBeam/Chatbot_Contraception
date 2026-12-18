@@ -291,9 +291,12 @@
       <li class="member reveal{% if t in m.advisors %} member--advisor{% endif %}">
         {# รูปสมาชิก: ถ้ายังไม่มีไฟล์รูป จะแสดง placeholder.svg แทน #}
         {% set placeholder = url_for('static', filename='images/memomate/team/placeholder.svg') %}
+        {# ถ้ามีลิงก์ CV ("cv" ใน memomate_data.py) กดที่รูปจะเปิด CV ในแท็บใหม่ #}
+        {% if t.cv %}<a class="member__cv" href="{{ t.cv }}" target="_blank" rel="noopener" aria-label="เปิด CV ของ {{ t.name }} (แท็บใหม่)">{% endif %}
         <img class="member__photo" src="{{ url_for('static', filename=t.photo) if t.photo else placeholder }}"
-             alt="รูปของ {{ t.name }}" width="120" height="120" loading="lazy"
+             alt="{{ '' if t.cv else 'รูปของ ' ~ t.name }}" width="120" height="120" loading="lazy"
              onerror="this.onerror=null;this.src='{{ placeholder }}';this.classList.add('is-placeholder')">
+        {% if t.cv %}<span class="member__cv-tag" aria-hidden="true">{{ icon('file-text') }} CV</span></a>{% endif %}
         <h3>{{ t.name }}</h3>
         <p class="member__en" lang="en">{{ t.name_en }}</p>
         <span class="member__role">{{ t.role }}</span>
