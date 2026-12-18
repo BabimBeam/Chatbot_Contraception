@@ -22,12 +22,12 @@ MEMOMATE = {
     "year": "2026",
 
     "nav": [
-        {"id": "abstract", "label": "การทำงาน"},
-        {"id": "features", "label": "ความสามารถ"},
-        {"id": "workflow", "label": "สถาปัตยกรรม"},
-        {"id": "resources", "label": "เอกสาร"},
-        {"id": "poster", "label": "โปสเตอร์"},
-        {"id": "team", "label": "ทีมผู้วิจัย"},
+        {"id": "abstract", "label": "About"},
+        {"id": "features", "label": "Features"},
+        {"id": "workflow", "label": "Workflow"},
+        {"id": "resources", "label": "Report"},
+        {"id": "poster", "label": "Poster"},
+        {"id": "team", "label": "Members"},
     ],
 
     # ------------------------------------------------------------------
@@ -144,6 +144,6 @@ MEMOMATE = {
          "url": "https://github.com/BabimBeam/Chatbot_Contraception",   # ← ใส่ลิงก์ตรงนี้ เช่น "https://github.com/..."
          "action": "ดูบน GitHub"},
     ],
-    "poster": {"url": None, "image": None, "event": None},        # TODO
+    "poster": {"url": "https://drive.google.com/file/d/1th-I2wpULox8nv1w0AjlFavDrtcPX2hL/view?usp=sharing", "image": None, "event": None},        # TODO
     "hotlines": [["1669", "การแพทย์ฉุกเฉิน"], ["1663", "ปรึกษาเรื่องเอดส์และท้องไม่พร้อม"], ["1300", "ศูนย์ช่วยเหลือสังคม"], ["1323", "สุขภาพจิต"]],
 }
