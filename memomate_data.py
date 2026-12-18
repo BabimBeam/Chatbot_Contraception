@@ -144,6 +144,8 @@ MEMOMATE = {
          "url": "https://github.com/BabimBeam/Chatbot_Contraception",   # ← ใส่ลิงก์ตรงนี้ เช่น "https://github.com/..."
          "action": "ดูบน GitHub"},
     ],
-    "poster": {"url": "https://drive.google.com/file/d/1th-I2wpULox8nv1w0AjlFavDrtcPX2hL/view?usp=sharing", "image": None, "event": None},        # TODO
+    # โปสเตอร์: "image" = รูปที่แสดงบนหน้าเว็บ (ใน static/), "url" = ลิงก์ไฟล์เต็มที่เปิดเมื่อกดรูปหรือปุ่ม
+    "poster": {"url": "https://drive.google.com/file/d/1th-I2wpULox8nv1w0AjlFavDrtcPX2hL/view?usp=sharing",
+               "image": "images/memomate/poster.jpg", "event": None},
     "hotlines": [["1669", "การแพทย์ฉุกเฉิน"], ["1663", "ปรึกษาเรื่องเอดส์และท้องไม่พร้อม"], ["1300", "ศูนย์ช่วยเหลือสังคม"], ["1323", "สุขภาพจิต"]],
 }

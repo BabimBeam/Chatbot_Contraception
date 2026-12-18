@@ -242,7 +242,7 @@
 
   /* 7b. Click animation: ripple on everything that can be clicked */
   var PRESSABLE = [".nav__menu a", ".nav__toggle", ".how__toggle", ".how__num", ".figs__tab",
-                   ".fig__zoom", ".resource", "button.poster", ".lightbox__close", ".to-top", ".brand"].join(",");
+                   ".fig__zoom", ".resource", "button.poster", "a.poster", ".lightbox__close", ".to-top", ".brand"].join(",");
   function initPress() {
     if (reduceMotion) return;
     $$(PRESSABLE).forEach(function (el) { el.classList.add("rip"); });

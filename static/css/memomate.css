@@ -229,7 +229,8 @@ a.resource:hover .resource__action .ic { transform: translate(2px, -2px); }
 /* ---------- 07. Poster ---------- */
 .poster { display: block; width: min(100%, 400px); margin-inline: auto; aspect-ratio: 1 / 1.414; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: var(--shadow-lg); rotate: -2deg; transition: rotate .4s var(--ease), transform .4s var(--ease); }
 button.poster { cursor: zoom-in; }
-button.poster:hover { rotate: 0deg; transform: scale(1.02); }
+a.poster { cursor: pointer; }
+button.poster:hover, a.poster:hover, a.poster:focus-visible { rotate: 0deg; transform: scale(1.02); }
 .poster img { width: 100%; height: 100%; object-fit: cover; }
 .poster--empty { display: flex; flex-direction: column; gap: 14px; padding: 32px 28px; background: linear-gradient(180deg, #F1EAFB 0 28%, #fff 28%); }
 .poster__logo { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: #fff; box-shadow: var(--shadow-sm); }

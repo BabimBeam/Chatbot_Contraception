@@ -250,7 +250,11 @@
 <section class="section" id="poster" aria-labelledby="poster-title">
   <div class="container split split--media">
     <div class="reveal">
-      {% if m.poster.image %}
+      {% if m.poster.image and m.poster.url %}
+      <a class="poster" href="{{ m.poster.url }}" target="_blank" rel="noopener" aria-label="เปิดโปสเตอร์โครงงานฉบับเต็ม (แท็บใหม่)">
+        <img src="{{ url_for('static', filename=m.poster.image) }}" alt="โปสเตอร์โครงงาน MemoMate" width="1600" height="2263" loading="lazy">
+      </a>
+      {% elif m.poster.image %}
       <button class="poster" type="button" data-zoom data-zoom-src="{{ url_for('static', filename=m.poster.image) }}" data-zoom-caption="โปสเตอร์โครงงาน" aria-label="ขยายโปสเตอร์">
         <img src="{{ url_for('static', filename=m.poster.image) }}" alt="โปสเตอร์โครงงาน MemoMate" loading="lazy">
       </button>
@@ -264,10 +268,10 @@
       {% endif %}
     </div>
     <div class="reveal">
-      <h2 class="h2" id="poster-title">โปสเตอร์โครงงาน</h2>
+      <h2 class="h2" id="poster-title">Poster</h2>
       {% if m.poster.event %}<p class="lead">นำเสนอใน {{ m.poster.event }}</p>{% endif %}
-      <p class="muted">สรุปปัญหา การออกแบบระบบ และแผนการประเมินผลในหน้าเดียว</p>
-      {% if m.poster.url %}<a class="btn btn--primary" href="{{ m.poster.url }}" target="_blank" rel="noopener">{{ icon('download') }} เปิดโปสเตอร์ (PDF)</a>
+      <p class="muted">สรุปปัญหา การออกแบบระบบ</p>
+      {% if m.poster.url %}<a class="btn btn--primary" href="{{ m.poster.url }}" target="_blank" rel="noopener">{{ icon('download') }} เปิดโปสเตอร์ฉบับเต็ม</a>
       {% else %}<p class="soon">{{ icon('clock-3') }} จะเพิ่มไฟล์โปสเตอร์ที่นี่</p>{% endif %}
     </div>
   </div>
