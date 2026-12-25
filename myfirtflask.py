@@ -25,11 +25,11 @@ def helloKKU():
 def chatbot_contraception():
     return render_template("ChatbotContraception.html", memomate=MEMOMATE)
 
-# ---- code พี่ ------------------------------------------------------------------
+# ---- code พี่ --------------------------------------------------------------------
 @app.route('/receive_get', methods=['GET']) 
 def web_service_API_GET():
     msg = request.args.get('msg')
-    name = request.args.get('name')
+    name = request.args.get('name') 
     print(f'the input message from GET is {msg} from {name}.')
     return f'{msg} from {name} received !'
 # ------------------------------------------------------------------------------
